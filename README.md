@@ -1,5 +1,11 @@
 # Nguyễn Bảo Tiến Phát — Portfolio
 
+[![Deploy portfolio to GitHub Pages](https://github.com/phatnbt/phatnbt.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/phatnbt/phatnbt.github.io/actions/workflows/deploy.yml)
+
+**[Visit the portfolio](https://phatnbt.github.io/)** · **[GitHub profile](https://github.com/phatnbt)**
+
+![Portfolio cover: Nguyễn Bảo Tiến Phát — Computer Engineering](public/og.png)
+
 Portfolio tĩnh dùng React, TypeScript, Vite, Tailwind CSS, Motion và Lucide. Thiết kế riêng lấy cảm hứng từ vi mạch, có English / Tiếng Việt và giao diện sáng / tối.
 
 ## Chạy tại máy
