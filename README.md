@@ -87,8 +87,6 @@ Vite dùng đường dẫn tương đối cho tài nguyên ở trang chính. Tra
 
 Tham khảo [Vite: GitHub Pages](https://vite.dev/guide/static-deploy.html#github-pages) và [GitHub: custom Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
-## Tính năng
-
 ## Triển khai Vercel
 
 Website: **https://phatnbt-portfolio.vercel.app/**. Project `phatnbt-portfolio` được kết nối với repository GitHub này; push lên `main` tự tạo bản production mới.
