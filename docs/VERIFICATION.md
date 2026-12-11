@@ -47,7 +47,7 @@ HealthInfo_UIT không có trong danh sách công khai; metadata từ kết nối
 - Tỷ lệ ngôn ngữ tính theo byte và loại fork. Tỷ lệ này mô tả mã trong repository, không phải phần trăm kỹ năng.
 - Không có ảnh chân dung được cung cấp. Hình hero và hình kiến trúc là minh họa SVG/CSS; không dùng ảnh sinh để giả làm ảnh dự án.
 - Không có hoạt động lab, giải thưởng, chứng nhận hoặc kinh nghiệm việc làm được xác minh. Phần học thuật chỉ đề cập bài tập IT003.R17.
-- Chưa tạo repo `phatnbt.github.io` hoặc triển khai công khai. Cấu hình sẵn workflow; bước xuất bản cần sự cho phép như yêu cầu trong brief.
+- Đã tạo repository công khai `phatnbt/phatnbt.github.io` và triển khai tại https://phatnbt.github.io/ bằng GitHub Actions theo yêu cầu của chủ tài khoản. README hồ sơ ở `phatnbt/phatnbt` có banner riêng và liên kết portfolio.
 
 ## Kiểm tra kỹ thuật
 
@@ -58,5 +58,6 @@ HealthInfo_UIT không có trong danh sách công khai; metadata từ kết nối
 - Bản dev trả HTTP 200. Đã xem trực tiếp bố cục desktop trên Chrome và xác minh chuyển nội dung sang tiếng Việt.
 - Bản production được phục vụ bằng `vite preview`: `index.html` và `404.html` đều trả HTTP 200; cả 4 tài nguyên cục bộ được tham chiếu trong mỗi trang tải đúng kiểu nội dung. Đã kiểm tra `og.png`, favicon, robots và sitemap; đường dẫn asset trong 404 dùng gốc domain.
 - `npm audit --omit=dev`: không phát hiện lỗ hổng trong dependency chạy production tại thời điểm kiểm tra.
-- **Người dùng dừng Computer Use bằng phím Escape** trong quá trình QA. Đã dừng mọi thao tác trình duyệt. Chưa hoàn tất kiểm tra trực quan light mode, tablet / mobile, focus trap của dialog trên trình duyệt thật và kiểm tra sau triển khai. Các breakpoint và hành vi theme có trong mã; jsdom không thay thế kiểm tra layout thật.
+- GitHub Actions đã hoàn tất kiểm thử, build và deploy thành công trên Linux. Sau triển khai, trang chủ, 404, tài nguyên JS/CSS/font, biểu đồ gốc, Open Graph, robots và sitemap đều được kiểm tra qua HTTP. README hồ sơ và banner công khai cũng trả HTTP 200.
+- Chưa hoàn tất kiểm tra trực quan light mode, tablet / mobile và focus trap của dialog trên trình duyệt thật. Các breakpoint và hành vi theme có trong mã; jsdom không thay thế kiểm tra layout thật.
 - Không coi HTTP 200 của dự án bên ngoài là xác nhận mọi tính năng của nó hoạt động.

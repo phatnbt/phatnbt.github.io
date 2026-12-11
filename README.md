@@ -73,7 +73,7 @@ Workflow build lại hằng ngày lúc **08:00 giờ Việt Nam**, khi push lên
 
 ## Triển khai GitHub Pages
 
-Mã nguồn hiện được chuẩn bị tại thư mục này. Chưa tạo repository hoặc xuất bản thay bạn.
+Website đang hoạt động tại **https://phatnbt.github.io/**. Mã nguồn được quản lý trong [phatnbt/phatnbt.github.io](https://github.com/phatnbt/phatnbt.github.io). Các bước dưới đây mô tả cấu hình triển khai và cách thiết lập lại nếu cần.
 
 1. Tạo **repository công khai riêng** tên `phatnbt.github.io` thuộc tài khoản `phatnbt`.
 2. Push mã nguồn lên nhánh `main` của repository đó.
