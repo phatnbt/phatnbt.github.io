@@ -2,7 +2,7 @@
 
 [![Deploy portfolio to GitHub Pages](https://github.com/phatnbt/phatnbt.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/phatnbt/phatnbt.github.io/actions/workflows/deploy.yml)
 
-**[Visit the portfolio](https://phatnbt.github.io/)** · **[GitHub profile](https://github.com/phatnbt)**
+**[GitHub Pages](https://phatnbt.github.io/)** · **[Vercel](https://phatnbt-portfolio.vercel.app/)** · **[GitHub profile](https://github.com/phatnbt)**
 
 ![Portfolio cover: Nguyễn Bảo Tiến Phát — Computer Engineering](public/og.png)
 
@@ -86,6 +86,25 @@ Workflow có sẵn quyền tối thiểu `contents: read`, `pages: write`, `id-t
 Vite dùng đường dẫn tương đối cho tài nguyên ở trang chính. Trang 404 sử dụng `/assets/…` để tải đúng khi truy cập đường dẫn lồng nhau trên domain gốc. Canonical, sitemap, robots và Open Graph được đặt cho `https://phatnbt.github.io/`. Nếu đổi sang domain hoặc repository con, cần sửa các URL SEO, logic nhận diện pathname và `postbuild.mjs` cho base path mới.
 
 Tham khảo [Vite: GitHub Pages](https://vite.dev/guide/static-deploy.html#github-pages) và [GitHub: custom Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+
+## Tính năng
+
+## Triển khai Vercel
+
+Website: **https://phatnbt-portfolio.vercel.app/**. Project `phatnbt-portfolio` được kết nối với repository GitHub này; push lên `main` tự tạo bản production mới.
+
+`vercel.json` sử dụng preset Vite, Node.js 24 (trong `package.json`), cài dependency bằng `npm ci`, cập nhật snapshot GitHub rồi chạy `npm run build`. Output là `dist`. `.vercelignore` loại các thư mục nghiên cứu, cấu hình cục bộ và biến môi trường khỏi bản upload.
+
+Snapshot của Vercel được cập nhật mỗi lần build; thống kê repository trong trình duyệt vẫn được làm mới qua API và cache một giờ. Lịch build hằng ngày trong GitHub Actions áp dụng cho GitHub Pages. Canonical và Open Graph tiếp tục dùng domain GitHub Pages để hai bản hosting có cùng URL chuẩn.
+
+Để deploy bằng CLI khi đã đăng nhập đúng tài khoản:
+
+```sh
+npx vercel link --project phatnbt-portfolio
+npx vercel deploy --prod
+```
+
+Các đường dẫn dự án sử dụng hash nên không cần rewrite SPA. Vercel phục vụ `dist/404.html` cho đường dẫn không tồn tại.
 
 ## Tính năng
 
