@@ -43,7 +43,7 @@ test('visitors can combine project filters, recover from no results, and search 
 test('theme and language preferences survive a fresh application mount', async () => {
   const user = userEvent.setup()
   const view = await renderApp()
-  await user.click(screen.getByRole('button', { name: 'Switch to Vietnamese' }))
+  await user.click(screen.getByRole('button', { name: /Switch to Vietnamese/ }))
   await user.click(screen.getByRole('button', { name: 'Chuyển giao diện sáng' }))
   assert.equal(document.documentElement.lang, 'vi')
   assert.equal(document.documentElement.dataset.theme, 'light')

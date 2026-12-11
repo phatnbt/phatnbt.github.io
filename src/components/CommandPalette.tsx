@@ -32,6 +32,7 @@ export function CommandPalette({
       ['work', t('Explore projects', 'Khám phá dự án')],
       ['about', t('About Phát', 'Giới thiệu Phát')],
       ['toolkit', t('Engineering toolkit', 'Bộ công cụ kỹ thuật')],
+      ['lab', t('Engineering Lab', 'Phòng thí nghiệm')],
       ['github', t('GitHub activity', 'Hoạt động GitHub')],
       ['contact', t('Get in touch', 'Kết nối')],
     ].map(([id, label]) => ({

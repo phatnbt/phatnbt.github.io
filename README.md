@@ -8,6 +8,8 @@
 
 Portfolio tĩnh dùng React, TypeScript, Vite, Tailwind CSS, Motion và Lucide. Thiết kế riêng lấy cảm hứng từ vi mạch, có English / Tiếng Việt và giao diện sáng / tối.
 
+**The Engineering Universe** bổ sung CPU 3D với chế độ tách lớp, thẻ dự án tương tác, lịch đóng góp GitHub có điều khiển bàn phím và bốn demo Engineering Lab. Xem [thiết kế, nguồn tham khảo và giấy phép](docs/ENGINEERING-UNIVERSE.md).
+
 ## Chạy tại máy
 
 Yêu cầu Node.js 24 và npm.

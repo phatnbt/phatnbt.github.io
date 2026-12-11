@@ -17,17 +17,17 @@ import {
   GraduationCap,
   Layers,
   Mail,
-  MapPin,
   Menu,
   Moon,
   Search,
   Sparkles,
   Star,
   Sun,
-  Terminal,
+  FlaskConical,
+  House,
   X,
 } from 'lucide-react'
-import { localize, profile, projects, skillGroups, type Locale } from './data/profile'
+import { localize, profile, projects, type Locale } from './data/profile'
 import rawSnapshot from './data/github-snapshot.json'
 import {
   languageBreakdown,
@@ -39,7 +39,10 @@ import { Github } from './components/Github'
 
 import { cn, normalize, readPreference, savePreference, externalProps } from './lib/ui'
 import { Reveal } from './components/Reveal'
-import { CircuitIllustration } from './components/CircuitIllustration'
+import { EngineeringHero, BootSequence } from './components/EngineeringHero'
+import { EngineeringLab } from './components/EngineeringLab'
+import { TechnologyUniverse } from './components/TechnologyUniverse'
+import { ContributionCalendar } from './components/ContributionCalendar'
 import { ProjectCard } from './components/ProjectCard'
 import { ProjectDetails } from './components/ProjectDetails'
 import { CommandPalette } from './components/CommandPalette'
@@ -81,6 +84,7 @@ function App() {
     { id: 'work', label: t('Work', 'Dự án') },
     { id: 'about', label: t('About', 'Giới thiệu') },
     { id: 'toolkit', label: t('Toolkit', 'Kỹ năng') },
+    { id: 'lab', label: t('Lab', 'Thí nghiệm') },
     { id: 'github', label: 'GitHub' },
   ]
 
@@ -88,7 +92,7 @@ function App() {
     document.documentElement.dataset.theme = theme
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#0b0d11' : '#f7f8fc')
+      ?.setAttribute('content', theme === 'dark' ? '#05070d' : '#f7f8fc')
     savePreference('phatnbt:theme', theme)
   }, [theme])
   useEffect(() => {
@@ -185,13 +189,6 @@ function App() {
   const totalStars = repoState.repos.reduce((total, repo) => total + repo.stargazers_count, 0)
   const totalForks = repoState.repos.reduce((total, repo) => total + repo.forks_count, 0)
   const originalRepos = repoState.repos.filter((repo) => !repo.fork)
-  const calendarMonths = snapshot.contributions
-    .map((day, index) => ({ ...day, index }))
-    .filter(
-      (day, index, days) =>
-        index === 0 || day.date.slice(0, 7) !== days[index - 1].date.slice(0, 7),
-    )
-    .filter((_, index) => index % 2 === 0)
   const formatDate = (date: string, options?: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat(
       locale === 'en' ? 'en-GB' : 'vi-VN',
@@ -225,17 +222,12 @@ function App() {
       <div className="scroll-progress" style={{ width: `${progress}%` }} />
       <header className="site-header">
         <div className="container header-inner">
-          <a
-            className="brand"
-            href={notFound ? '/' : '#home'}
-            aria-label={t('Phát — home', 'Phát — trang chủ')}
-          >
-            <span className="brand-mark">
+          <a className="brand" href={notFound ? '/' : '#home'}>
+            <span className="brand-mark" aria-hidden="true">
               p<span>.</span>
             </span>
             <span>
-              phatnbt<span className="brand-slash"> / </span>
-              <span className="brand-caption">portfolio</span>
+              PHAT<span className="accent">.DEV</span>
             </span>
           </a>
           <nav className="desktop-nav" aria-label={t('Main navigation', 'Điều hướng chính')}>
@@ -261,7 +253,7 @@ function App() {
             <button
               className="locale-button"
               onClick={toggleLocale}
-              aria-label={t('Switch to Vietnamese', 'Chuyển sang tiếng Anh')}
+              aria-label={t('EN · Switch to Vietnamese', 'VI · Chuyển sang tiếng Anh')}
             >
               <Globe2 size={15} />
               {locale.toUpperCase()}
@@ -335,13 +327,21 @@ function App() {
             </a>
           </section>
         ) : detail ? (
-          <ProjectDetails
-            project={detail}
-            repo={repoState.repos.find((r) => r.name === detail.id)}
-            locale={locale}
-          />
+          <motion.div
+            key={detail.id}
+            initial={{ opacity: 0.7 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.22 }}
+          >
+            <ProjectDetails
+              project={detail}
+              repo={repoState.repos.find((r) => r.name === detail.id)}
+              locale={locale}
+            />
+          </motion.div>
         ) : (
           <>
+            <BootSequence locale={locale} />
             <section id="home" className="hero container">
               <div className="hero-copy">
                 <motion.div
@@ -351,7 +351,7 @@ function App() {
                   className="hero-eyebrow"
                 >
                   <span className="eyebrow-line" />
-                  {t('COMPUTER ENGINEERING STUDENT', 'SINH VIÊN KỸ THUẬT MÁY TÍNH')}
+                  THE ENGINEERING UNIVERSE
                 </motion.div>
                 <motion.h1
                   initial={{ opacity: 0, y: 15 }}
@@ -368,12 +368,36 @@ function App() {
                   transition={{ duration: 0.6, delay: 0.2 }}
                 >
                   <p className="hero-statement">
-                    {t('Software, systems, and', 'Phần mềm, hệ thống và')}
-                    <br />
-                    <span>{t('everything in between.', 'những điều kết nối chúng.')}</span>
+                    {t(
+                      'Building at the intersection of hardware, software and intelligence.',
+                      'Xây dựng tại giao điểm của phần cứng, phần mềm và trí tuệ nhân tạo.',
+                    )}
                   </p>
-                  <p className="hero-description">{l(profile.introduction)}</p>
-                  <div className="hero-buttons">
+                  <p className="hero-description">
+                    {t('Computer Engineering Student', 'Sinh viên Kỹ thuật máy tính')}{' '}
+                    <span aria-hidden="true">/</span> UIT · VNU-HCM
+                  </p>
+                  <div
+                    className="hero-buttons"
+                    onPointerMove={(event) => {
+                      if (
+                        event.pointerType !== 'mouse' ||
+                        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                      )
+                        return
+                      const button = (event.target as Element).closest<HTMLElement>('.button')
+                      if (!button) return
+                      const rect = button.getBoundingClientRect()
+                      button.style.setProperty(
+                        '--pull-x',
+                        `${(event.clientX - rect.left - rect.width / 2) * 0.07}px`,
+                      )
+                      button.style.setProperty(
+                        '--pull-y',
+                        `${(event.clientY - rect.top - rect.height / 2) * 0.13}px`,
+                      )
+                    }}
+                  >
                     <a href="#work" className="button button-primary">
                       <Layers size={16} />
                       {t('Explore my work', 'Khám phá dự án')}
@@ -389,34 +413,10 @@ function App() {
                       </a>
                     )}
                   </div>
-                  <div className="hero-meta">
-                    <GraduationCap size={15} />
-                    <span>UIT · VNU-HCM</span>
-                    <span className="meta-separator" />
-                    <MapPin size={14} />
-                    <span>{t('Vietnam', 'Việt Nam')}</span>
-                  </div>
                 </motion.div>
               </div>
-              <motion.div
-                className="hero-visual"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.9, delay: 0.2 }}
-              >
-                <CircuitIllustration />
-              </motion.div>
-              <div className="hero-bottom">
-                <span>
-                  {t(
-                    'DRIVEN BY CURIOSITY. BUILT THROUGH PRACTICE.',
-                    'BẮT ĐẦU TỪ TÒ MÒ. TIẾN BỘ QUA THỰC HÀNH.',
-                  )}
-                </span>
-                <span className="scroll-cue">
-                  <span />
-                  {t('SCROLL TO EXPLORE', 'CUỘN ĐỂ KHÁM PHÁ')}
-                </span>
+              <div className="hero-visual">
+                <EngineeringHero locale={locale} />
               </div>
             </section>
 
@@ -601,7 +601,7 @@ function App() {
                     <Mail size={16} />
                   </a>
                 </Reveal>
-                <Reveal className="education-card">
+                <Reveal className="education-card" holographic>
                   <div className="card-eyebrow">
                     <GraduationCap size={18} />
                     {t('EDUCATION & JOURNEY', 'HỌC TẬP & HÀNH TRÌNH')}
@@ -675,63 +675,10 @@ function App() {
                   </span>
                 </div>
               </Reveal>
-              <div className="skills-grid">
-                {skillGroups.map((group, i) => (
-                  <Reveal className="skill-card" key={group.title.en}>
-                    <div className={`skill-icon skill-icon-${i}`}>
-                      {i === 0 ? (
-                        <Code2 size={21} />
-                      ) : i === 1 ? (
-                        <Globe2 size={21} />
-                      ) : (
-                        <Terminal size={21} />
-                      )}
-                    </div>
-                    <h3>{l(group.title)}</h3>
-                    <div className="skill-tags">
-                      {group.skills.map((skill) => (
-                        <span key={skill}>{skill}</span>
-                      ))}
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
-              <p className="skill-note">
-                {t(
-                  'Based on inspected repositories. *Present in a fork; personal proficiency is not established.',
-                  'Dựa trên repository đã kiểm tra. *Có trong bản fork; chưa xác định mức độ thành thạo cá nhân.',
-                )}
-              </p>
-              <Reveal className="learning-card">
-                <div className="learning-intro">
-                  <span className="learning-icon">
-                    <Cpu size={25} />
-                  </span>
-                  <div>
-                    <span className="eyebrow">
-                      {t('ON MY LEARNING RADAR', 'ĐỊNH HƯỚNG HỌC TẬP')}
-                    </span>
-                    <h3>{t('Closer to the hardware.', 'Tiến gần hơn tới phần cứng.')}</h3>
-                  </div>
-                </div>
-                <div className="learning-interests">
-                  {[
-                    'Embedded & IoT',
-                    'AI & Machine Learning',
-                    'Computer Architecture',
-                    'Semiconductor Design',
-                  ].map((label) => (
-                    <span key={label}>{label}</span>
-                  ))}
-                </div>
-                <p>
-                  {t(
-                    'Areas of interest and future study, rather than claims of hands-on expertise.',
-                    'Lĩnh vực quan tâm và muốn tìm hiểu, chưa phải khẳng định kinh nghiệm thực hành.',
-                  )}
-                </p>
-              </Reveal>
+              <TechnologyUniverse locale={locale} />
             </section>
+
+            <EngineeringLab locale={locale} />
 
             <section id="github" className="github-section section">
               <div className="container">
@@ -777,36 +724,7 @@ function App() {
                       </span>
                     </div>
                     {snapshot.contributions.length ? (
-                      <div className="calendar-scroll">
-                        <div className="calendar-months">
-                          {calendarMonths.map((month) => (
-                            <span
-                              key={month.date}
-                              style={{
-                                left: `${Math.min((month.index / snapshot.contributions.length) * 100, 94)}%`,
-                              }}
-                            >
-                              {formatDate(month.date, { month: 'short' })}
-                            </span>
-                          ))}
-                        </div>
-                        <div
-                          className="calendar-grid"
-                          role="img"
-                          aria-label={t(
-                            'Real contribution intensity from the GitHub calendar. Hover a day for its date and activity level.',
-                            'Cường độ đóng góp thực tế từ lịch GitHub. Di chuột để xem ngày và mức hoạt động.',
-                          )}
-                        >
-                          {snapshot.contributions.map((day) => (
-                            <span
-                              key={day.date}
-                              className={`contribution-day level-${day.level}`}
-                              title={`${day.date} · ${t('activity level', 'mức hoạt động')} ${day.level}/4`}
-                            />
-                          ))}
-                        </div>
-                      </div>
+                      <ContributionCalendar days={snapshot.contributions} locale={locale} />
                     ) : (
                       <p>
                         {t(
@@ -1050,6 +968,36 @@ function App() {
           </a>
         </div>
       </footer>
+      {!detail && !notFound && (
+        <nav
+          className="engineering-dock"
+          data-at-home={active === 'home'}
+          aria-label={t('Quick links', 'Liên kết nhanh')}
+        >
+          {[{ id: 'home', label: t('Home', 'Trang chủ') }, ...nav].map((item, index) => {
+            const Icon = [House, Layers, GraduationCap, Cpu, FlaskConical, Github][index]
+            return (
+              <a
+                key={item.id}
+                href={'#' + item.id}
+                aria-label={item.label}
+                aria-current={active === item.id ? 'location' : undefined}
+              >
+                <Icon size={19} />
+                <span>{item.label}</span>
+              </a>
+            )
+          })}
+          <button
+            type="button"
+            onClick={() => setPalette(true)}
+            aria-label={t('Open quick navigation', 'Mở điều hướng nhanh')}
+          >
+            <Command size={19} />
+            <span>Ctrl K</span>
+          </button>
+        </nav>
+      )}
       <CommandPalette
         open={palette}
         onClose={() => setPalette(false)}

@@ -1,9 +1,11 @@
-import { Cpu, Globe2, GitFork } from 'lucide-react'
+import { Cpu, Globe2, GitFork, Star, ExternalLink } from 'lucide-react'
 import { localize, type Project, type Locale } from '../data/profile'
 import type { Repository } from '../lib/github'
 import { cn } from '../lib/ui'
 import { Reveal } from './Reveal'
 import { ProjectVisual } from './ProjectVisual'
+import { Github } from './Github'
+import { externalProps, repositoryUrl } from '../lib/ui'
 
 export function ProjectCard({
   project,
@@ -16,17 +18,19 @@ export function ProjectCard({
 }) {
   const l = (text: { en: string; vi: string }) => localize(text, locale)
   return (
-    <Reveal className={`project-card project-${project.visual}`}>
-      <a
-        href={`#/project/${project.id}`}
-        className="project-visual-link"
-        aria-label={`${locale === 'en' ? 'View' : 'Xem'} ${project.title}`}
-      >
+    <Reveal className={`project-card project-${project.visual}`} holographic>
+      <div className="project-visual-link">
         <ProjectVisual project={project} locale={locale} />
-        <span className="project-open">
-          <PlusIcon />
-        </span>
-      </a>
+        <a
+          href={`#/project/${project.id}`}
+          className="project-art-target"
+          aria-label={`${locale === 'en' ? 'View' : 'Xem'} ${project.title}`}
+        >
+          <span className="project-open" aria-hidden="true">
+            <PlusIcon />
+          </span>
+        </a>
+      </div>
       <div className="project-card-body">
         <div className="project-category">
           {project.fork ? (
@@ -55,6 +59,31 @@ export function ProjectCard({
           {project.tags.map((tag) => (
             <span key={tag}>{tag}</span>
           ))}
+        </div>
+        <div className="project-sources">
+          <a href={repositoryUrl(project.id)} {...externalProps}>
+            <Github size={15} /> GitHub
+          </a>
+          {project.demo && (
+            <a href={project.demo} {...externalProps}>
+              <ExternalLink size={14} />
+              {locale === 'en' ? 'Live site' : 'Trang web'}
+            </a>
+          )}
+          {repo && (
+            <span className="project-counts">
+              <span>
+                <Star size={13} aria-hidden="true" />
+                {repo.stargazers_count}
+                <span className="sr-only"> stars</span>
+              </span>
+              <span>
+                <GitFork size={13} aria-hidden="true" />
+                {repo.forks_count}
+                <span className="sr-only"> forks</span>
+              </span>
+            </span>
+          )}
         </div>
         <div className="project-card-footer">
           <span className={cn('project-status', project.id === 'truc_nhat' && 'is-active')}>

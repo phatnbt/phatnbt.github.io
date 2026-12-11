@@ -127,27 +127,35 @@ export function ProjectVisual({ project, locale }: { project: Project; locale: L
   if (project.visual === 'chat')
     return (
       <div className="project-art chat-art" aria-hidden="true">
-        <div className="rag-visual">
-          <div className="rag-input">
-            <Sparkles size={15} />
-            {t('A question, grounded in knowledge.', 'Câu hỏi kết nối với tri thức.')}
+        <div className="rag-browser">
+          <div className="mock-browser-bar">
+            <i />
+            <i />
+            <i />
+            <span>Sơn Tiến Bảo · RAG</span>
           </div>
-          <div className="rag-connector" />
-          <div className="rag-sources">
-            <span>
-              <FileCode2 size={16} />
-              Keyword
-            </span>
-            <i>+</i>
-            <span>
-              <Database size={16} />
-              Vector
-            </span>
-          </div>
-          <div className="rag-connector" />
-          <div className="rag-result">
-            <span>Hybrid RAG</span>
-            <span>Gemini × pgvector</span>
+          <div className="rag-visual">
+            <div className="rag-input">
+              <Sparkles size={15} />
+              {t('A question, grounded in knowledge.', 'Câu hỏi kết nối với tri thức.')}
+            </div>
+            <div className="rag-connector" />
+            <div className="rag-sources">
+              <span>
+                <FileCode2 size={16} />
+                Keyword
+              </span>
+              <i>+</i>
+              <span>
+                <Database size={16} />
+                Vector
+              </span>
+            </div>
+            <div className="rag-connector" />
+            <div className="rag-result">
+              <span>Hybrid RAG</span>
+              <span>Gemini × pgvector</span>
+            </div>
           </div>
         </div>
         <span className="art-caption">
