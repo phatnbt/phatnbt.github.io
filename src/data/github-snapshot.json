@@ -1,12 +1,42 @@
 {
   "username": "phatnbt",
-  "fetchedAt": "2026-12-11T03:45:56.873Z",
+  "fetchedAt": "2026-12-11T04:27:46.320Z",
   "profile": {
-    "public_repos": 12,
+    "public_repos": 13,
     "followers": 0,
     "created_at": "2022-07-02T12:52:38Z"
   },
   "repos": [
+    {
+      "name": "phatnbt.github.io",
+      "description": "Personal portfolio of Nguyễn Bảo Tiến Phát | Computer Engineering at UIT – VNU-HCM",
+      "html_url": "https://github.com/phatnbt/phatnbt.github.io",
+      "language": "TypeScript",
+      "fork": false,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-11T04:23:17Z",
+      "pushed_at": "2026-12-11T04:25:47Z",
+      "homepage": "https://phatnbt.github.io",
+      "archived": false,
+      "size": 0,
+      "default_branch": "main"
+    },
+    {
+      "name": "phatnbt",
+      "description": "Profile of Nguyễn Bảo Tiến Phát — Computer Engineering student at UIT, VNU-HCM",
+      "html_url": "https://github.com/phatnbt/phatnbt",
+      "language": null,
+      "fork": false,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-11T04:22:22Z",
+      "pushed_at": "2026-12-11T04:23:19Z",
+      "homepage": null,
+      "archived": false,
+      "size": 0,
+      "default_branch": "main"
+    },
     {
       "name": "truc_nhat",
       "description": "phan cong truc nhat phong",
@@ -50,21 +80,6 @@
       "homepage": null,
       "archived": false,
       "size": 254,
-      "default_branch": "main"
-    },
-    {
-      "name": "valentine",
-      "description": null,
-      "html_url": "https://github.com/phatnbt/valentine",
-      "language": null,
-      "fork": false,
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-02-13T23:36:48Z",
-      "pushed_at": "2026-02-13T23:36:45Z",
-      "homepage": null,
-      "archived": false,
-      "size": 6584,
       "default_branch": "main"
     },
     {
@@ -189,6 +204,14 @@
     }
   ],
   "languagesByRepo": {
+    "phatnbt.github.io": {
+      "TypeScript": 96261,
+      "CSS": 60257,
+      "JavaScript": 11920,
+      "PowerShell": 2489,
+      "HTML": 2360
+    },
+    "phatnbt": {},
     "truc_nhat": {
       "JavaScript": 407575,
       "HTML": 39750,
@@ -203,7 +226,6 @@
       "HTML": 36793,
       "PLpgSQL": 25548
     },
-    "valentine": {},
     "20-5-23": {},
     "web-ck": {
       "HTML": 41051,
@@ -503,11 +525,11 @@
     },
     {
       "date": "2026-02-13",
-      "level": 1
+      "level": 0
     },
     {
       "date": "2026-02-14",
-      "level": 1
+      "level": 0
     },
     {
       "date": "2026-02-15",
@@ -1707,10 +1729,10 @@
     },
     {
       "date": "2026-12-11",
-      "level": 0
+      "level": 1
     }
   ],
-  "contributionsUpdatedAt": "2026-12-11T03:45:56.871Z",
+  "contributionsUpdatedAt": "2026-12-11T04:27:46.319Z",
   "events": [
     {
       "type": "CreateEvent",
@@ -1765,24 +1787,6 @@
       "repo": "phatnbt/truc_nhat",
       "created_at": "2026-11-26T18:06:16Z",
       "id": "28576962015"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "phatnbt/truc_nhat",
-      "created_at": "2026-11-26T17:05:30Z",
-      "id": "28570079613"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "phatnbt/truc_nhat",
-      "created_at": "2026-11-26T16:18:01Z",
-      "id": "28564662080"
-    },
-    {
-      "type": "CreateEvent",
-      "repo": "phatnbt/truc_nhat",
-      "created_at": "2026-11-26T18:54:18Z",
-      "id": "28560959889"
     }
   ]
 }

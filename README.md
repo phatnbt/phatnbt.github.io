@@ -89,7 +89,7 @@ Tham khảo [Vite: GitHub Pages](https://vite.dev/guide/static-deploy.html#githu
 
 ## Tính năng
 
-- Trang chi tiết cho 9 repository có nội dung, 4 dự án nổi bật; 3 repo trống / placeholder được loại khỏi danh sách dự án.
+- Trang chi tiết cho 8 repository có nội dung, 4 dự án nổi bật; các repo riêng tư, trống / placeholder được loại khỏi danh sách dự án.
 - Tìm kiếm không phân biệt dấu, lọc lĩnh vực và công nghệ, trạng thái không có kết quả.
 - Ctrl+K / Cmd+K, điều hướng bảng lệnh bằng phím mũi tên và Enter; Escape để đóng.
 - Phím `/` để tập trung ô tìm dự án.

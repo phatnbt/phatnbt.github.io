@@ -23,7 +23,7 @@ export interface GithubSnapshot {
   contributionsUpdatedAt: string | null
   events: { type: string; repo: string; created_at: string; id: string }[]
 }
-export const CACHE_KEY = 'phatnbt:github:v1'
+export const CACHE_KEY = 'phatnbt:github:v2'
 export const CACHE_TTL = 60 * 60 * 1000
 const number = (n: unknown) => (typeof n === 'number' && Number.isFinite(n) && n >= 0 ? n : 0)
 

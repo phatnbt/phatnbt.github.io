@@ -298,14 +298,6 @@ export const projects: Project[] = [
       'Small interface exercises exploring Flexbox.',
       'Các bài thực hành giao diện sử dụng Flexbox.',
     ],
-    [
-      'valentine',
-      'Valentine',
-      'HTML',
-      'CSS',
-      'A single-page personal web experiment with an audio asset.',
-      'Thử nghiệm trang web cá nhân có tài nguyên âm thanh.',
-    ],
   ].map(([id, title, tech1, tech2, en, vi]): Project => ({
     id,
     title,

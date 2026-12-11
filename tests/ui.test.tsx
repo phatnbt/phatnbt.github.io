@@ -33,7 +33,7 @@ test('visitors can combine project filters, recover from no results, and search 
   await user.selectOptions(screen.getByRole('combobox', { name: 'Filter by technology' }), 'Python')
   assert.ok(screen.getByRole('heading', { name: 'No projects found' }))
   await user.click(screen.getByRole('button', { name: 'Reset filters' }))
-  assert.equal(screen.getAllByRole('link', { name: /^View project/ }).length, 9)
+  assert.equal(screen.getAllByRole('link', { name: /^View project/ }).length, 8)
   await user.type(screen.getByRole('searchbox'), 'son tien bao')
   assert.equal(screen.getAllByRole('link', { name: /^View project/ }).length, 1)
   assert.ok(screen.getByText('FORK EXPLORATION'))
