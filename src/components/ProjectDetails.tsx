@@ -1,21 +1,11 @@
 import { useEffect, useRef } from 'react'
-import { BookOpen, Check, ExternalLink, FileCode2, Globe2, Layers } from 'lucide-react'
+import { ArrowRight, BookOpen, Check, ExternalLink, FileCode2, Globe2, Layers } from 'lucide-react'
 import { localize, projects, type Project, type Locale } from '../data/profile'
-import type { Repository } from '../lib/github'
 import { externalProps, repositoryUrl } from '../lib/ui'
 import { Github } from './Github'
 import { ProjectVisual } from './ProjectVisual'
-import { PlusIcon } from './ProjectCard'
 
-export function ProjectDetails({
-  project,
-  repo,
-  locale,
-}: {
-  project: Project
-  repo?: Repository
-  locale: Locale
-}) {
+export function ProjectDetails({ project, locale }: { project: Project; locale: Locale }) {
   const l = (text: { en: string; vi: string }) => localize(text, locale)
   const t = (en: string, vi: string) => (locale === 'en' ? en : vi)
   const heading = useRef<HTMLHeadingElement>(null)
@@ -30,8 +20,7 @@ export function ProjectDetails({
       </a>
       <span className="eyebrow">{l(project.kind)}</span>
       <h1 ref={heading} tabIndex={-1}>
-        {project.title.replace(/\.$/, '')}
-        <span className="accent">.</span>
+        {project.title}
       </h1>
       <p className="detail-subtitle">{l(project.subtitle)}</p>
       <div className="detail-actions">
@@ -41,10 +30,9 @@ export function ProjectDetails({
           <ExternalLink size={14} />
         </a>
         {project.demo && (
-          <a href={project.demo} className="button button-secondary" {...externalProps}>
+          <a href={project.demo} className="button button-secondary">
             <Globe2 size={16} />
-            {t('Open live site', 'Mở website')}
-            <ExternalLink size={14} />
+            {t('Open 3D demo', 'Xem demo 3D')}
           </a>
         )}
         <span className="detail-status">{l(project.status)}</span>
@@ -55,7 +43,6 @@ export function ProjectDetails({
       <div className="detail-content-grid">
         <div>
           <section>
-            <span className="eyebrow">{t('THE CONTEXT', 'BỐI CẢNH')}</span>
             <h2>{t('What this project explores', 'Dự án giải quyết điều gì')}</h2>
             <p>{l(project.problem)}</p>
           </section>
@@ -124,23 +111,6 @@ export function ProjectDetails({
             </div>
           </div>
           <div className="aside-block">
-            <span className="eyebrow">{t('REPOSITORY', 'REPOSITORY')}</span>
-            <dl>
-              <div>
-                <dt>Stars</dt>
-                <dd>{repo?.stargazers_count ?? '—'}</dd>
-              </div>
-              <div>
-                <dt>Forks</dt>
-                <dd>{repo?.forks_count ?? '—'}</dd>
-              </div>
-              <div>
-                <dt>{t('Origin', 'Nguồn gốc')}</dt>
-                <dd>{t('Owned', 'Sở hữu')}</dd>
-              </div>
-            </dl>
-          </div>
-          <div className="aside-block">
             <span className="eyebrow">{t('SOURCE MATERIAL', 'TÀI LIỆU NGUỒN')}</span>
             {project.sources.map((source) => (
               <a
@@ -159,16 +129,6 @@ export function ProjectDetails({
               </a>
             ))}
           </div>
-          <div className="aside-block">
-            <span className="eyebrow">{t('CHECKED', 'ĐÃ KIỂM TRA')}</span>
-            <p>
-              {new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : 'vi-VN', {
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric',
-              }).format(new Date('2026-12-11T12:00:00+07:00'))}
-            </p>
-          </div>
         </aside>
       </div>
       <div className="detail-next">
@@ -178,7 +138,7 @@ export function ProjectDetails({
           className="subtle-link"
         >
           {projects[(projects.findIndex((p) => p.id === project.id) + 1) % projects.length].title}
-          <PlusIcon />
+          <ArrowRight size={16} aria-hidden="true" />
         </a>
       </div>
     </article>

@@ -44,7 +44,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 'sorting-algorithm-benchmark',
-    title: 'Sorting, measured.',
+    title: 'C++ Sorting Benchmark',
     subtitle: {
       en: 'Four algorithms. One million numbers.',
       vi: 'Bốn thuật toán. Một triệu số thực.',
@@ -109,7 +109,7 @@ export const projects: Project[] = [
   },
   {
     id: 'phatnbt.github.io',
-    title: 'The Engineering Universe',
+    title: 'Portfolio 3D',
     subtitle: {
       en: 'Computer engineering concepts in an interactive 3D portfolio.',
       vi: 'Minh họa kiến thức kỹ thuật máy tính qua portfolio 3D tương tác.',
@@ -156,7 +156,7 @@ export const projects: Project[] = [
       { label: 'CPU scene', path: 'src/components/ChipScene.tsx' },
       { label: 'Lab simulations', path: 'src/components/EngineeringLab.tsx' },
     ],
-    demo: 'https://phatnbt-portfolio.vercel.app/#lab',
+    demo: '#lab',
     visual: 'code',
   },
 ]

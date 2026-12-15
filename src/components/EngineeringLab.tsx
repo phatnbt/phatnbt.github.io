@@ -67,7 +67,7 @@ export function EngineeringLab({ locale }: { locale: Locale }) {
   }
 
   return (
-    <section id="lab" className="container section engineering-lab">
+    <section id="simulations" className="container section engineering-lab">
       <Reveal>
         <div className="section-heading">
           <div>

@@ -6,9 +6,9 @@
 
 ![Portfolio cover: Nguyễn Bảo Tiến Phát — Computer Engineering](public/og.png)
 
-Portfolio tĩnh dùng React, TypeScript, Vite, Tailwind CSS, Motion và Lucide. Thiết kế riêng lấy cảm hứng từ vi mạch, có English / Tiếng Việt và giao diện sáng / tối.
+Portfolio tĩnh dùng React, TypeScript và Vite, có giao diện sáng/tối và English/Tiếng Việt. Trang chủ giới thiệu hai dự án: benchmark sắp xếp C++ và portfolio 3D.
 
-**The Engineering Universe** bổ sung CPU 3D với chế độ tách lớp, thẻ dự án tương tác, lịch đóng góp GitHub có điều khiển bàn phím và bốn demo Engineering Lab. Xem [thiết kế, nguồn tham khảo và giấy phép](docs/ENGINEERING-UNIVERSE.md).
+Trang [demo](https://phatnbt.github.io/#lab) có mô hình CPU 3D tải theo yêu cầu và bốn mô phỏng Engineering Lab. Xem [thiết kế, nguồn tham khảo và giấy phép](docs/ENGINEERING-UNIVERSE.md).
 
 ## Chạy tại máy
 
@@ -32,12 +32,12 @@ npm run preview
 ```text
 src/
   App.tsx                    Trang chủ, tùy chọn, điều hướng
-  components/                Thẻ và chi tiết dự án, minh họa, bảng lệnh
+  components/                Chi tiết dự án, mô hình CPU và các mô phỏng
   data/profile.ts            Thông tin cá nhân, dự án, nội dung EN/VI
   data/github-snapshot.json  Dữ liệu GitHub công khai dự phòng
   lib/github.ts              API công khai, phân trang, cache, thống kê
   lib/ui.ts                  Chuẩn hóa tìm kiếm, tùy chọn, liên kết dùng chung
-  styles.css                 Design tokens và responsive
+  minimal.css                Bố cục trang chủ và điều hướng
 scripts/
   refresh-github.mjs          Cập nhật metadata, ngôn ngữ, lịch đóng góp
   postbuild.mjs               Tạo trang 404 cho GitHub Pages
@@ -51,13 +51,7 @@ docs/
 
 Sửa `profile` trong `src/data/profile.ts`. Nội dung có hai trường `en` và `vi`.
 
-- `email`: chỉ thêm địa chỉ bạn muốn công khai; nút email và sao chép sẽ tự xuất hiện.
-- `linkedin`: thêm URL hồ sơ đã xác minh để bật liên kết.
-- `cv`: đặt CV thật trong `public/`, ví dụ `public/cv.pdf`, rồi đặt giá trị `./cv.pdf`.
-- `interests`: các lĩnh vực định hướng, không phải khẳng định năng lực.
-- `projects`: danh mục dự án chọn lọc theo định hướng Kỹ thuật máy tính, có chức năng và vai trò được xác minh.
-
-Để thêm dự án, thêm một đối tượng `Project` vào `projects`: `id` đúng tên repo, tên hiển thị, mô tả EN/VI, `category`, `tags`, `features`, `architecture`, `limitation`, `sources`. Đặt `featured: true` nếu muốn xuất hiện mặc định. Mỗi dự án có URL dạng `/#/project/<repo-name>`, hoạt động trực tiếp trên GitHub Pages và có thể chia sẻ / tải lại.
+Cập nhật danh mục trang chủ trong `projects`. Mỗi dự án có URL dạng `/#/project/<repo-name>`, hoạt động trực tiếp trên GitHub Pages và Vercel.
 
 Không đưa token vào biến môi trường bắt đầu bằng `VITE_`. Website không cần API key hay backend.
 
@@ -68,8 +62,6 @@ npm run refresh:github
 ```
 
 Script lấy metadata và số byte ngôn ngữ từ các repository công khai trong danh mục `projects` của `phatnbt`. Lịch hoạt động dùng dữ liệu công khai toàn tài khoản trên GitHub. Nếu API lỗi, bản snapshot đã xác minh được giữ lại. Nếu GitHub đổi HTML calendar, lịch cũ được giữ và ngày cập nhật của nó không bị thay đổi.
-
-Trình duyệt cập nhật danh sách repository, stars, forks, ngôn ngữ chính và ngày push qua REST API không xác thực. Kết quả được cache một giờ trong localStorage. Khi bị giới hạn, mất mạng hoặc storage không khả dụng, trang vẫn dùng snapshot đi kèm. Lịch đóng góp và tỷ lệ ngôn ngữ được cập nhật lúc build; số byte của bản fork không được tính vào thống kê kỹ năng. Lịch thể hiện mức hoạt động 0–4 từ GitHub, không tự suy ra số commit hoặc contribution.
 
 Workflow build lại hằng ngày lúc **08:00 giờ Việt Nam**, khi push lên `main`, hoặc khi chạy thủ công. Dữ liệu mới được đưa vào artifact triển khai, không tự commit thay đổi vào repo. GitHub có thể tạm dừng workflow theo lịch sau thời gian repo không có hoạt động; khi đó chạy workflow thủ công để bật lại. Nội dung phân tích dự án vẫn do bạn cập nhật sau khi kiểm tra mã nguồn.
 
@@ -95,7 +87,7 @@ Website: **https://phatnbt-portfolio.vercel.app/**. Project `phatnbt-portfolio` 
 
 `vercel.json` sử dụng preset Vite, Node.js 24 (trong `package.json`), cài dependency bằng `npm ci`, cập nhật snapshot GitHub rồi chạy `npm run build`. Output là `dist`. `.vercelignore` loại các thư mục nghiên cứu, cấu hình cục bộ và biến môi trường khỏi bản upload.
 
-Snapshot của Vercel được cập nhật mỗi lần build; thống kê repository trong trình duyệt vẫn được làm mới qua API và cache một giờ. Lịch build hằng ngày trong GitHub Actions áp dụng cho GitHub Pages. Canonical và Open Graph tiếp tục dùng domain GitHub Pages để hai bản hosting có cùng URL chuẩn.
+Snapshot của Vercel được cập nhật mỗi lần build. Lịch build hằng ngày trong GitHub Actions áp dụng cho GitHub Pages. Canonical và Open Graph tiếp tục dùng domain GitHub Pages để hai bản hosting có cùng URL chuẩn.
 
 Để deploy bằng CLI khi đã đăng nhập đúng tài khoản:
 
@@ -108,13 +100,10 @@ Các đường dẫn dự án sử dụng hash nên không cần rewrite SPA. Ve
 
 ## Tính năng
 
-- Trang chi tiết benchmark C++ và portfolio 3D. Thống kê repository trên website dùng cùng danh mục chọn lọc.
+- Trang chi tiết benchmark C++ có biểu đồ, dữ liệu và báo cáo. Portfolio 3D có trang demo riêng.
 - Mục Nghiên cứu gồm bài trình bày tại HEALTHINFO IV và trích đoạn công khai của chứng nhận. Tệp gốc được lưu cục bộ dưới `private/`.
-- Tìm kiếm không phân biệt dấu, lọc lĩnh vực và công nghệ, trạng thái không có kết quả.
-- Ctrl+K / Cmd+K, điều hướng bảng lệnh bằng phím mũi tên và Enter; Escape để đóng.
-- Phím `/` để tập trung ô tìm dự án.
-- English / Tiếng Việt, theme lưu lựa chọn, menu di động, tiến trình cuộn.
-- Skip link, focus rõ ràng, dialog có focus trap, hỗ trợ reduced motion.
+- English / Tiếng Việt, giao diện sáng / tối và bố cục phù hợp màn hình nhỏ.
+- Điều hướng bằng bàn phím và hỗ trợ chế độ giảm chuyển động.
 - Font tự host, minh họa SVG/CSS, SEO, Open Graph và trang 404.
 
 Các thông tin chưa được cung cấp: email công khai, LinkedIn, CV, mốc nhập học / tốt nghiệp, kinh nghiệm làm việc, giải thưởng và chứng nhận. Website không tự tạo những thông tin này. Chi tiết: `docs/VERIFICATION.md`.

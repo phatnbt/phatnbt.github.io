@@ -91,7 +91,13 @@ export function ChipStack({
   )
 }
 
-export function EngineeringHero({ locale }: { locale: Locale }) {
+export function EngineeringHero({
+  locale,
+  requested = false,
+}: {
+  locale: Locale
+  requested?: boolean
+}) {
   const t = (en: string, vi: string) => (locale === 'en' ? en : vi)
   const reduced = useReducedMotion()
   const host = useRef<HTMLDivElement>(null)
@@ -105,7 +111,7 @@ export function EngineeringHero({ locale }: { locale: Locale }) {
   const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
   const [manual3D, setManual3D] = useState(false)
-  const [requested3D, setRequested3D] = useState(false)
+  const [requested3D, setRequested3D] = useState(requested)
   const [exploded, setExploded] = useState(false)
   const onError = useCallback(() => setFailed(true), [])
   const onReady = useCallback(() => setReady(true), [])
@@ -135,7 +141,7 @@ export function EngineeringHero({ locale }: { locale: Locale }) {
       frame = requestAnimationFrame(() => {
         const connection = (navigator as Navigator & { connection?: { saveData: boolean } })
           .connection
-        if (connection?.saveData) return
+        if (connection?.saveData && !requested3D) return
         if (window.matchMedia('(pointer: coarse)').matches) setManual3D(true)
         setCanBoost(
           !lowQuality.current &&
@@ -154,7 +160,7 @@ export function EngineeringHero({ locale }: { locale: Locale }) {
       cancelAnimationFrame(frame)
       document.removeEventListener('visibilitychange', sync)
     }
-  }, [reduced])
+  }, [reduced, requested3D])
 
   const hasScene = available && !failed && !reduced && (!manual3D || requested3D)
   useEffect(() => {
