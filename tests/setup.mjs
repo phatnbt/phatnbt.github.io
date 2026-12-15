@@ -1,5 +1,15 @@
+import { registerHooks } from 'node:module'
 import { JSDOM } from 'jsdom'
 import React from 'react'
+
+registerHooks({
+  load(url, context, nextLoad) {
+    if (url.startsWith('file:') && url.endsWith('.css')) {
+      return { format: 'module', source: '', shortCircuit: true }
+    }
+    return nextLoad(url, context)
+  },
+})
 
 globalThis.React = React
 

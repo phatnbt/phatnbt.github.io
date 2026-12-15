@@ -22,8 +22,7 @@
     "lucide-react": "^1.89.0",
     "motion": "^15.0.2",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "three": "0.187.0"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -32,7 +31,6 @@
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@types/three": "0.187.0",
     "@vitejs/plugin-react": "6.3.1",
     "jsdom": "31.2.0",
     "prettier": "3.10.2",

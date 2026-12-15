@@ -1,46 +1,43 @@
-import { useEffect, useState } from 'react'
-import { ArrowDown, ArrowUpRight, Download, Mail, Moon, Sun } from 'lucide-react'
-import { Education, FeaturedWork, ResearchMap, SkillMap } from './components/EngineeringSections'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { ArrowRight, ArrowUpRight, Download, FileText } from 'lucide-react'
 import { Github } from './components/Github'
-import { LogicLab } from './components/LogicLab'
-import { ProjectDetails } from './components/ProjectDetails'
-import { RobotHero } from './components/RobotHero'
-import { SignalLab } from './components/SignalLab'
-import { profile, projects, type Locale } from './data/profile'
-import { externalProps, readPreference, savePreference } from './lib/ui'
+import { healthinfoPresentation, profile, type Locale } from './data/profile'
+import { externalProps, readPreference, repositoryUrl, savePreference } from './lib/ui'
 
+const LegacyPages = lazy(() => import('./components/LegacyPages'))
+const benchmarkId = 'sorting-algorithm-benchmark'
+const demoLinks = ['#lab', '#logic', '#/project/phatnbt.github.io']
 const oldAnchors: Record<string, string> = {
-  '#/project/phatnbt.github.io': 'lab',
-  '#references': 'research-interests',
+  '#research-interests': 'about',
+  '#skills': 'about',
+  '#education': 'about',
+  '#references': 'work',
+  '#voxbridge': 'work',
 }
 
 function App() {
   const [locale, setLocale] = useState<Locale>(() =>
     readPreference('phatnbt:locale', 'en') === 'vi' ? 'vi' : 'en',
   )
-  const [theme, setTheme] = useState(() =>
-    readPreference('phatnbt:theme', 'dark') === 'light' ? 'light' : 'dark',
-  )
   const [hash, setHash] = useState(window.location.hash)
   const t = (en: string, vi: string) => (locale === 'en' ? en : vi)
-  const detail = projects.find(({ id }) => hash === `#/project/${id}`)
+  const benchmark = hash === `#/project/${benchmarkId}`
+  const demo = demoLinks.includes(hash)
   const notFound =
-    (hash.startsWith('#/') && !detail && !oldAnchors[hash]) ||
-    !['/', '/index.html'].includes(window.location.pathname)
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#05070D' : '#f0f4f7')
-    savePreference('phatnbt:theme', theme)
-  }, [theme])
+    !['/', '/index.html'].includes(window.location.pathname) ||
+    (hash.startsWith('#/') && !benchmark && !demo)
 
   useEffect(() => {
     document.documentElement.lang = locale
+    document.title = notFound
+      ? `404 | ${profile.name}`
+      : benchmark
+        ? `C++ Sorting Benchmark | ${profile.name}`
+        : demo
+          ? `Engineering Demos | ${profile.name}`
+          : `${profile.name} | ${locale === 'en' ? 'Computer Engineering' : 'Kỹ thuật máy tính'}`
     savePreference('phatnbt:locale', locale)
-    document.title = `${notFound ? '404' : (detail?.title ?? profile.name)} | PHAT Engineering Lab`
-  }, [detail, locale, notFound])
+  }, [benchmark, demo, locale, notFound])
 
   useEffect(() => {
     const updateHash = () => setHash(window.location.hash)
@@ -49,20 +46,17 @@ function App() {
   }, [])
 
   useEffect(() => {
-    if (detail) {
-      window.scrollTo({ top: 0, behavior: 'instant' })
-      return
-    }
-    if (!hash || notFound) return
+    if (notFound || demo || benchmark) return
     const id = oldAnchors[hash] ?? hash.slice(1)
+    if (!id) return
     const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
     return () => cancelAnimationFrame(frame)
-  }, [hash, detail, notFound])
+  }, [hash, demo, benchmark, notFound])
 
-  const homeHref = (anchor: string) => (notFound ? `/${anchor}` : anchor)
+  const homeLink = (anchor: string) => (notFound ? `/${anchor}` : anchor)
 
   return (
-    <div className="lab-site">
+    <div className="site">
       <button
         type="button"
         className="skip-link"
@@ -74,177 +68,188 @@ function App() {
       >
         {t('Skip to content', 'Đến nội dung chính')}
       </button>
-      <header className="lab-topbar">
-        <div className="lab-width lab-topbar-inner">
-          <a
-            className="lab-wordmark"
-            href={homeHref('#home')}
-            aria-label={t('PHAT Engineering Lab home', 'Trang chủ PHAT Engineering Lab')}
-          >
-            <strong>
-              PHAT<span>.</span>
-            </strong>
-            <span className="lab-wordmark-caption">Engineering Lab</span>
-          </a>
-          <nav className="lab-nav" aria-label={t('Main navigation', 'Điều hướng chính')}>
-            <a href={homeHref('#about')}>{t('About', 'Giới thiệu')}</a>
-            <a href={homeHref('#work')}>{t('Work', 'Dự án')}</a>
-            <a href={homeHref('#lab')}>Lab</a>
-            <a href={homeHref('#contact')}>{t('Contact', 'Liên hệ')}</a>
-          </nav>
-          <div className="lab-settings">
-            <button
-              type="button"
-              onClick={() => setLocale(locale === 'en' ? 'vi' : 'en')}
-              aria-label={t('Switch to Vietnamese', 'Chuyển sang tiếng Anh')}
-            >
-              {t('VI', 'EN')}
-            </button>
-            <button
-              type="button"
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              aria-label={
-                theme === 'dark'
-                  ? t('Switch to light mode', 'Chuyển giao diện sáng')
-                  : t('Switch to dark mode', 'Chuyển giao diện tối')
-              }
-            >
-              {theme === 'dark' ? (
-                <Sun size={17} aria-hidden="true" />
-              ) : (
-                <Moon size={17} aria-hidden="true" />
-              )}
-            </button>
-          </div>
-        </div>
+
+      <header className="site-bar frame">
+        <a
+          className="wordmark"
+          href={homeLink('#home')}
+          aria-label={t('Phát · Home', 'Phát · Trang chủ')}
+        >
+          phat<span>.</span>
+        </a>
+        <nav aria-label={t('Main navigation', 'Điều hướng chính')}>
+          <a href={homeLink('#about')}>{t('About', 'Giới thiệu')}</a>
+          <a href={homeLink('#work')}>{t('Work', 'Dự án')}</a>
+          <a href={homeLink('#contact')}>{t('Contact', 'Liên hệ')}</a>
+        </nav>
+        <button
+          className="locale-switch"
+          type="button"
+          onClick={() => setLocale(locale === 'en' ? 'vi' : 'en')}
+          aria-label={t('Switch to Vietnamese', 'Chuyển sang tiếng Anh')}
+        >
+          {t('VI', 'EN')}
+        </button>
       </header>
 
       <main id="main" tabIndex={-1}>
         {notFound ? (
-          <section className="lab-width editorial-section">
+          <section className="frame missing">
             <h1>404</h1>
-            <a className="text-action" href="/">
+            <a className="pill" href="/">
               {t('Back to home', 'Về trang chủ')}
             </a>
           </section>
-        ) : detail ? (
-          <ProjectDetails project={detail} locale={locale} />
+        ) : benchmark || demo ? (
+          <Suspense
+            fallback={
+              <p className="frame route-loading" role="status">
+                {t('Loading…', 'Đang tải…')}
+              </p>
+            }
+          >
+            <LegacyPages
+              locale={locale}
+              benchmarkId={benchmark ? benchmarkId : undefined}
+              openAdder={hash === '#logic'}
+            />
+          </Suspense>
         ) : (
           <>
-            <section id="home" className="lab-width lab-hero">
-              <div className="hero-text">
-                <p className="eyebrow hero-university">
-                  {t('Computer Engineering Student', 'Sinh viên Kỹ thuật máy tính')}
-                </p>
-                <h1 aria-label={profile.name}>
-                  <span>{t('Nguyen Bao', 'Nguyễn Bảo')}</span>
-                  <span>{t('Tien Phat', 'Tiến Phát')}</span>
-                </h1>
-                <p className="hero-description">
-                  {t(
-                    'Exploring the intersection of intelligent systems, robotics and embedded computing.',
-                    'Khám phá cách hệ thống thông minh, robotics và điện toán nhúng kết nối với nhau.',
-                  )}
-                </p>
-                <div className="hero-actions">
-                  <a className="lab-button lab-button-solid" href="#work">
-                    {t('Explore my work', 'Xem dự án')} <ArrowDown size={16} aria-hidden="true" />
-                  </a>
-                  <a
-                    className="lab-button lab-button-outline"
-                    href={profile.github}
-                    {...externalProps}
-                  >
-                    <Github size={16} /> GitHub <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
-                  {profile.cv && (
-                    <a className="text-action" href={profile.cv} download>
-                      {t('Download CV', 'Tải CV')} <Download size={15} aria-hidden="true" />
+            <div className="hero-field">
+              <section id="home" className="frame intro" aria-labelledby="intro-title">
+                <div className="intro-copy">
+                  <p className="intro-name">
+                    {t('Hi, I’m', 'Xin chào, mình là')} <strong>{profile.name}</strong>
+                  </p>
+                  <h1 id="intro-title">
+                  {t('Computer engineering', 'Kỹ thuật máy tính')}{' '}
+                    <span>{t('from circuits to AI.', 'từ mạch số đến AI.')}</span>
+                  </h1>
+                  <p className="intro-description">
+                    {t(
+                      'I study at UIT, VNU-HCM and explore digital design, embedded robotics and AI on small devices.',
+                      'Mình học tại UIT, ĐHQG TP.HCM, quan tâm đến thiết kế số, robot nhúng và AI trên thiết bị nhỏ.',
+                    )}
+                  </p>
+                  <div className="button-row">
+                    <a className="pill primary" href="#work">
+                      {t('See my work', 'Xem dự án')} <ArrowRight size={16} aria-hidden="true" />
                     </a>
-                  )}
+                    <a className="pill" href={profile.github} {...externalProps}>
+                      <Github size={17} /> GitHub
+                    </a>
+                  </div>
                 </div>
-                <p className="hero-school">
-                  UIT <span>·</span> VNU-HCM
-                </p>
-              </div>
-              <RobotHero locale={locale} />
-            </section>
+                <img
+                  className="rover-art"
+                  src="./images/rover.svg"
+                  alt=""
+                  width={430}
+                  height={390}
+                  fetchPriority="high"
+                />
+              </section>
+            </div>
 
-            <section id="about" className="lab-width editorial-section lab-about">
-              <header className="section-lead">
-                <p className="eyebrow">{t('About me', 'Giới thiệu')}</p>
-                <h2>{t('Computer engineering at UIT', 'Kỹ thuật máy tính tại UIT')}</h2>
-              </header>
-              <div className="editorial-copy">
-                <p>
-                  {t(
-                    'I study Computer Engineering at the University of Information Technology, VNU-HCM. I’m learning how a system moves from circuits and firmware to an application that can sense, reason and act.',
-                    'Mình học Kỹ thuật máy tính tại Trường Đại học Công nghệ Thông tin, ĐHQG TP.HCM. Mình tìm hiểu cách kết nối mạch điện và firmware với phần mềm để hệ thống có thể cảm nhận, xử lý và phản hồi.',
-                  )}
-                </p>
-                <p>
-                  {t(
-                    'My work so far includes software development and applied machine-learning research. I’m particularly interested in what changes when computation moves onto a small, power-limited device.',
-                    'Mình đã tham gia phát triển phần mềm và nghiên cứu học máy ứng dụng. Mình đặc biệt quan tâm đến những giới hạn về tài nguyên khi đưa việc xử lý lên thiết bị nhỏ.',
-                  )}
-                </p>
-              </div>
-            </section>
-
-            <ResearchMap locale={locale} />
-            <FeaturedWork locale={locale} />
-
-            <section id="lab" className="lab-width editorial-section lab-experiments">
-              <header className="section-lead">
-                <p className="eyebrow">{t('Interactive simulations', 'Mô phỏng tương tác')}</p>
-                <h2>Engineering Lab</h2>
-              </header>
-              <SignalLab locale={locale} />
-              <LogicLab locale={locale} />
-            </section>
-            <SkillMap locale={locale} />
-            <Education locale={locale} />
-
-            <section id="contact" className="lab-width editorial-section lab-contact">
-              <p className="eyebrow">{t('Contact', 'Liên hệ')}</p>
-              <h2>{t('Let’s connect', 'Kết nối với mình')}</h2>
+            <section id="about" className="frame page-section about-block">
+              <h2>{t('About me', 'Giới thiệu')}</h2>
               <p>
                 {t(
-                  'I’m interested in research collaboration and opportunities to learn through engineering projects.',
-                  'Mình quan tâm đến cơ hội hợp tác nghiên cứu và học hỏi qua các dự án kỹ thuật.',
+                  'I’m a Computer Engineering student at the University of Information Technology. My work so far spans C++ experiments, web development and explainable AI research. I’m interested in how software, sensors and hardware work together.',
+                  'Mình là sinh viên Kỹ thuật máy tính tại Trường Đại học Công nghệ Thông tin. Mình đã làm các thử nghiệm C++, phát triển phần mềm web và tham gia nghiên cứu AI giải thích được. Mình muốn hiểu sâu hơn cách phần mềm, cảm biến và phần cứng phối hợp trong một hệ thống.',
                 )}
               </p>
-              <div className="hero-actions">
-                <a className="lab-button lab-button-solid" href={profile.github} {...externalProps}>
-                  <Github size={16} /> GitHub <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
-                {profile.email && (
-                  <a className="lab-button lab-button-outline" href={`mailto:${profile.email}`}>
-                    <Mail size={16} aria-hidden="true" /> {t('Email me', 'Gửi email')}
-                  </a>
-                )}
-                {profile.cv && (
-                  <a className="lab-button lab-button-outline" href={profile.cv} download>
-                    <Download size={16} aria-hidden="true" /> {t('Download CV', 'Tải CV')}
-                  </a>
-                )}
-                {profile.linkedin && (
+            </section>
+
+            <section id="work" className="frame page-section work-block">
+              <h2>{t('Selected work', 'Dự án chọn lọc')}</h2>
+              <div className="work-grid">
+                <article id="research" className="work-item featured-work">
+                  <span className="work-label">{t('Research', 'Nghiên cứu')} · 2026</span>
+                  <h3>HEALTHINFO IV</h3>
+                  <p>
+                    {t(
+                      'Group research on cost-related barriers to medical care using explainable machine learning. My contributions included robustness checks and SHAP explanations.',
+                      'Nghiên cứu nhóm về rào cản chi phí trong chăm sóc y tế bằng học máy giải thích được. Mình tham gia kiểm tra độ vững và giải thích kết quả bằng SHAP.',
+                    )}
+                  </p>
+                  <p className="work-tools">Python · SHAP</p>
                   <a
-                    className="lab-button lab-button-outline"
-                    href={profile.linkedin}
+                    className="work-link"
+                    href={healthinfoPresentation.certificate}
                     {...externalProps}
                   >
-                    LinkedIn <ArrowUpRight size={15} aria-hidden="true" />
+                    <FileText size={15} aria-hidden="true" />{' '}
+                    {t('Certificate (PDF)', 'Chứng nhận (PDF)')}{' '}
+                    <ArrowUpRight size={15} aria-hidden="true" />
                   </a>
+                </article>
+                <article id="cpp-benchmark" className="work-item">
+                  <span className="work-label">{t('Coursework', 'Đồ án môn học')}</span>
+                  <h3>C++ Sorting Benchmark</h3>
+                  <p>
+                    {t(
+                      'Compared four sorting algorithms across ten datasets of one million values each.',
+                      'So sánh bốn thuật toán sắp xếp trên mười bộ dữ liệu, mỗi bộ có một triệu giá trị.',
+                    )}
+                  </p>
+                  <p className="work-tools">C++ · CSV</p>
+                  <div className="work-links">
+                    <a className="work-link" href={`#/project/${benchmarkId}`}>
+                      {t('Results', 'Kết quả')} <ArrowRight size={15} aria-hidden="true" />
+                    </a>
+                    <a className="work-link" href={repositoryUrl(benchmarkId)} {...externalProps}>
+                      {t('Source', 'Mã nguồn')} <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                  </div>
+                </article>
+                <article id="son-tien-bao" className="work-item">
+                  <span className="work-label">{t('Applied software', 'Phần mềm ứng dụng')}</span>
+                  <h3>Sơn Tiến Bảo</h3>
+                  <p>
+                    {t(
+                      'Helped develop product comparison and chatbot replies for a paint catalog and customer support site.',
+                      'Đóng góp tính năng so sánh sản phẩm và logic phản hồi chatbot cho website hỗ trợ khách hàng ngành sơn.',
+                    )}
+                  </p>
+                  <p className="work-tools">JavaScript · Node.js</p>
+                  <a
+                    className="work-link"
+                    href="https://sontienbao-v7.vercel.app/"
+                    {...externalProps}
+                  >
+                    {t('Live website', 'Xem website')} <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                </article>
+              </div>
+            </section>
+
+            <section id="contact" className="frame page-section contact-block">
+              <h2>{t('Get in touch', 'Kết nối với mình')}</h2>
+              <p>
+                {t(
+                  'I’m interested in research and hands-on engineering projects.',
+                  'Mình quan tâm đến cơ hội nghiên cứu và các dự án kỹ thuật thực tế.',
                 )}
+              </p>
+              <div className="button-row">
+                <a className="pill" href={profile.github} {...externalProps}>
+                  <Github size={17} /> GitHub <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+                <a className="pill" href={profile.cv} download>
+                  <Download size={17} aria-hidden="true" />
+                  {t('Download CV', 'Tải CV')}
+                </a>
               </div>
             </section>
           </>
         )}
       </main>
-      <footer className="lab-width lab-footer">
+
+      <footer className="frame site-footer">
         <span>{profile.name}</span>
-        <a href={homeHref('#home')}>{t('Back to top', 'Về đầu trang')} ↑</a>
+        <a href={homeLink('#home')}>{t('Back to top', 'Về đầu trang')} ↑</a>
       </footer>
     </div>
   )
