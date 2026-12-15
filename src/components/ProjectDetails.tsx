@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { ArrowRight, BookOpen, Check, ExternalLink, FileCode2, Globe2, Layers } from 'lucide-react'
-import { localize, projects, type Project, type Locale } from '../data/profile'
+import { BookOpen, Check, ExternalLink, FileCode2, Layers } from 'lucide-react'
+import { localize, type Project, type Locale } from '../data/profile'
 import { externalProps, repositoryUrl } from '../lib/ui'
 import { Github } from './Github'
 import { ProjectVisual } from './ProjectVisual'
@@ -29,12 +29,6 @@ export function ProjectDetails({ project, locale }: { project: Project; locale: 
           {t('View source', 'Xem mã nguồn')}
           <ExternalLink size={14} />
         </a>
-        {project.demo && (
-          <a href={project.demo} className="button button-secondary">
-            <Globe2 size={16} />
-            {t('Open 3D demo', 'Xem demo 3D')}
-          </a>
-        )}
         <span className="detail-status">{l(project.status)}</span>
       </div>
       <div className="detail-visual">
@@ -130,16 +124,6 @@ export function ProjectDetails({ project, locale }: { project: Project; locale: 
             ))}
           </div>
         </aside>
-      </div>
-      <div className="detail-next">
-        <span>{t('Keep exploring', 'Tiếp tục khám phá')}</span>
-        <a
-          href={`#/project/${projects[(projects.findIndex((p) => p.id === project.id) + 1) % projects.length].id}`}
-          className="subtle-link"
-        >
-          {projects[(projects.findIndex((p) => p.id === project.id) + 1) % projects.length].title}
-          <ArrowRight size={16} aria-hidden="true" />
-        </a>
       </div>
     </article>
   )

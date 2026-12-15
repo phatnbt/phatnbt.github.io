@@ -1,5 +1,7 @@
 # The Engineering Universe
 
+Tài liệu này ghi lại phiên bản 3D trước đây. Portfolio hiện tại có [mô phỏng mạch số 2D](https://phatnbt-portfolio.vercel.app/#logic).
+
 Bản nâng cấp portfolio của Nguyễn Bảo Tiến Phát, sinh viên Kỹ thuật máy tính tại UIT · VNU-HCM. Nội dung dự án tiếp tục lấy từ những repository công khai đã xác minh. Các mô hình CPU và thí nghiệm trong Lab minh họa kiến thức kỹ thuật.
 
 ## Giao diện và tương tác

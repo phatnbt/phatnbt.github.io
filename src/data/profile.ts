@@ -16,8 +16,8 @@ export const profile = {
   cv: '',
   interests: ['Embedded Systems', 'Internet of Things', 'Edge AI', 'Semiconductor Design'],
   introduction: {
-    en: 'A Computer Engineering student at UIT, exploring how thoughtful software and intelligent hardware can work together.',
-    vi: 'Sinh viên Kỹ thuật máy tính tại UIT, khám phá cách phần mềm và phần cứng thông minh kết nối để giải quyết những vấn đề thực tế.',
+    en: 'I’m interested in digital circuits and IC design, embedded robotics, and running AI on small devices.',
+    vi: 'Mình quan tâm đến thiết kế mạch số và IC, robot nhúng và cách đưa AI lên các thiết bị nhỏ.',
   },
 }
 
@@ -107,61 +107,52 @@ export const projects: Project[] = [
     },
     visual: 'sorting',
   },
-  {
-    id: 'phatnbt.github.io',
-    title: 'Portfolio 3D',
-    subtitle: {
-      en: 'Computer engineering concepts in an interactive 3D portfolio.',
-      vi: 'Minh họa kiến thức kỹ thuật máy tính qua portfolio 3D tương tác.',
-    },
-    category: 'graphics',
-    tags: ['TypeScript', 'React', 'Three.js', 'WebGL', 'GitHub Actions'],
-    featured: true,
-    kind: { en: 'Personal engineering project', vi: 'Dự án kỹ thuật cá nhân' },
-    status: { en: 'Live', vi: 'Đang hoạt động' },
-    description: {
-      en: 'An interactive CPU model and small simulations for exploring hardware, data structures and signals.',
-      vi: 'Mô hình CPU tương tác và các mô phỏng nhỏ về phần cứng, cấu trúc dữ liệu và tín hiệu.',
-    },
-    problem: {
-      en: 'Processor packaging and data operations are easier to explore when you can separate layers and step through each operation.',
-      vi: 'Cấu tạo bộ xử lý và thao tác dữ liệu dễ hiểu hơn khi có thể tách từng lớp và xem từng bước.',
-    },
-    features: [
-      {
-        en: 'Procedural CPU geometry with an interactive exploded view.',
-        vi: 'Mô hình CPU dựng bằng mã với chế độ tách lớp tương tác.',
-      },
-      {
-        en: 'Four browser demos for CPU layers, sorting, hashing and signals.',
-        vi: 'Bốn demo về lớp CPU, sắp xếp, bảng băm và tín hiệu.',
-      },
-      {
-        en: 'Adaptive rendering, reduced-motion support and a static fallback.',
-        vi: 'Điều chỉnh chất lượng render, hỗ trợ giảm chuyển động và hiển thị minh họa khi cần.',
-      },
-    ],
-    architecture: [
-      'React · TypeScript',
-      'React Three Fiber',
-      'Three.js · WebGL',
-      'GitHub Pages · Vercel',
-    ],
-    limitation: {
-      en: 'The CPU is a conceptual model of its main layers. The lab uses simplified models and sample data.',
-      vi: 'Mô hình CPU minh họa các lớp chính. Các demo dùng mô hình đơn giản hóa và dữ liệu mẫu.',
-    },
-    sources: [
-      { label: 'Technical report', path: 'docs/ENGINEERING-UNIVERSE.md' },
-      { label: 'CPU scene', path: 'src/components/ChipScene.tsx' },
-      { label: 'Lab simulations', path: 'src/components/EngineeringLab.tsx' },
-    ],
-    demo: '#lab',
-    visual: 'code',
-  },
 ]
 
 export const portfolioRepoNames = new Set(projects.map((project) => project.id))
+
+export const references = [
+  {
+    name: 'Tiny Tapeout · SKY130',
+    area: { en: 'Digital IC', vi: 'Vi mạch số' },
+    url: 'https://github.com/TinyTapeout/ttsky-verilog-template',
+    description: {
+      en: 'A Verilog starter with tests and an ASIC build flow for a first digital design.',
+      vi: 'Mẫu Verilog có kiểm thử và quy trình build ASIC để bắt đầu một thiết kế mạch số.',
+    },
+    first: true,
+  },
+  {
+    name: 'Ibex',
+    area: { en: 'Digital design', vi: 'Thiết kế số' },
+    url: 'https://github.com/lowRISC/ibex',
+    description: {
+      en: 'A 32-bit RISC-V core in SystemVerilog with RTL, simulation examples and verification.',
+      vi: 'Lõi RISC-V 32 bit viết bằng SystemVerilog, có RTL, ví dụ mô phỏng và tài liệu kiểm chứng.',
+    },
+    first: false,
+  },
+  {
+    name: 'micro-ROS Demos',
+    area: { en: 'Embedded robotics', vi: 'Robot nhúng' },
+    url: 'https://github.com/micro-ROS/micro-ROS-demos',
+    description: {
+      en: 'Examples of ROS 2 messaging and services for microcontrollers.',
+      vi: 'Ví dụ truyền thông điệp và gọi dịch vụ ROS 2 trên vi điều khiển.',
+    },
+    first: false,
+  },
+  {
+    name: 'TensorFlow Lite Micro',
+    area: { en: 'Edge AI', vi: 'Edge AI' },
+    url: 'https://github.com/tensorflow/tflite-micro',
+    description: {
+      en: 'Run machine-learning inference on microcontrollers with limited memory and power.',
+      vi: 'Chạy suy luận học máy trên vi điều khiển có bộ nhớ và công suất giới hạn.',
+    },
+    first: false,
+  },
+]
 
 export const healthinfoPresentation = {
   conference: 'HEALTHINFO IV',

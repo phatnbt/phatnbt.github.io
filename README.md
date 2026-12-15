@@ -6,9 +6,9 @@
 
 ![Portfolio cover: Nguyễn Bảo Tiến Phát — Computer Engineering](public/og.png)
 
-Portfolio tĩnh dùng React, TypeScript và Vite, có giao diện sáng/tối và English/Tiếng Việt. Trang chủ giới thiệu hai dự án: benchmark sắp xếp C++ và portfolio 3D.
+Portfolio tĩnh dùng React, TypeScript và Vite, có giao diện sáng/tối và English/Tiếng Việt. Trang chủ giới thiệu benchmark sắp xếp C++ và bài trình bày về AI tại HEALTHINFO IV.
 
-Trang [demo](https://phatnbt.github.io/#lab) có mô hình CPU 3D tải theo yêu cầu và bốn mô phỏng Engineering Lab. Xem [thiết kế, nguồn tham khảo và giấy phép](docs/ENGINEERING-UNIVERSE.md).
+Thử [mạch cộng toàn phần 1 bit](https://phatnbt-portfolio.vercel.app/#logic) hoặc xem các [repo mã nguồn mở tham khảo](https://phatnbt-portfolio.vercel.app/#references) về vi mạch, robotics và Edge AI.
 
 ## Chạy tại máy
 
@@ -32,7 +32,7 @@ npm run preview
 ```text
 src/
   App.tsx                    Trang chủ, tùy chọn, điều hướng
-  components/                Chi tiết dự án, mô hình CPU và các mô phỏng
+  components/                Chi tiết benchmark và mô phỏng mạch cộng 1 bit
   data/profile.ts            Thông tin cá nhân, dự án, nội dung EN/VI
   data/github-snapshot.json  Dữ liệu GitHub công khai dự phòng
   lib/github.ts              API công khai, phân trang, cache, thống kê
@@ -100,7 +100,8 @@ Các đường dẫn dự án sử dụng hash nên không cần rewrite SPA. Ve
 
 ## Tính năng
 
-- Trang chi tiết benchmark C++ có biểu đồ, dữ liệu và báo cáo. Portfolio 3D có trang demo riêng.
+- Trang chi tiết benchmark C++ có biểu đồ, dữ liệu và báo cáo.
+- Mô phỏng mạch cộng 1 bit, bảng chân trị và liên kết đến các repo học thiết kế số, robotics và Edge AI.
 - Mục Nghiên cứu gồm bài trình bày tại HEALTHINFO IV và trích đoạn công khai của chứng nhận. Tệp gốc được lưu cục bộ dưới `private/`.
 - English / Tiếng Việt, giao diện sáng / tối và bố cục phù hợp màn hình nhỏ.
 - Điều hướng bằng bàn phím và hỗ trợ chế độ giảm chuyển động.

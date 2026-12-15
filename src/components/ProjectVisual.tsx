@@ -50,7 +50,6 @@ export function ProjectVisual({ project, locale }: { project: Project; locale: L
   return (
     <div className="project-art code-art" aria-hidden="true">
       <Cpu size={48} />
-      <span>Three.js / WebGL</span>
     </div>
   )
 }

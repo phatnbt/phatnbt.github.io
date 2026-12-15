@@ -4,7 +4,6 @@ import '@fontsource-variable/inter'
 import '@fontsource-variable/space-grotesk'
 import App from './App'
 import './styles.css'
-import './engineering.css'
 import './minimal.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
