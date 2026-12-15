@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { MotionConfig, motion } from 'motion/react'
 import {
   Activity,
+  Award,
   BookOpen,
   Check,
   ChevronDown,
@@ -27,7 +28,14 @@ import {
   House,
   X,
 } from 'lucide-react'
-import { localize, profile, projects, type Locale } from './data/profile'
+import {
+  healthinfoPresentation,
+  localize,
+  portfolioRepoNames,
+  profile,
+  projects,
+  type Locale,
+} from './data/profile'
 import rawSnapshot from './data/github-snapshot.json'
 import {
   languageBreakdown,
@@ -185,10 +193,17 @@ function App() {
     const text = `${project.title} ${project.id} ${l(project.description)} ${project.tags.join(' ')}`
     return matchesCategory && matchesTech && normalize(text).includes(normalize(query))
   })
-  const languages = useMemo(() => languageBreakdown(snapshot), [])
-  const totalStars = repoState.repos.reduce((total, repo) => total + repo.stargazers_count, 0)
-  const totalForks = repoState.repos.reduce((total, repo) => total + repo.forks_count, 0)
-  const originalRepos = repoState.repos.filter((repo) => !repo.fork)
+  const languages = useMemo(
+    () =>
+      languageBreakdown({
+        ...snapshot,
+        repos: snapshot.repos.filter((repo) => portfolioRepoNames.has(repo.name)),
+      }),
+    [],
+  )
+  const portfolioRepos = repoState.repos.filter((repo) => portfolioRepoNames.has(repo.name))
+  const totalStars = portfolioRepos.reduce((total, repo) => total + repo.stargazers_count, 0)
+  const totalForks = portfolioRepos.reduce((total, repo) => total + repo.forks_count, 0)
   const formatDate = (date: string, options?: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat(
       locale === 'en' ? 'en-GB' : 'vi-VN',
@@ -458,14 +473,6 @@ function App() {
                       )}
                     </p>
                   </div>
-                  <a
-                    className="subtle-link desktop-repo-link"
-                    href={`${profile.github}?tab=repositories`}
-                    {...externalProps}
-                  >
-                    {t('All repositories', 'Tất cả repository')}
-                    <ExternalLink size={15} />
-                  </a>
                 </div>
               </Reveal>
               <div className="project-controls">
@@ -477,9 +484,8 @@ function App() {
                   {[
                     ['selected', t('Featured', 'Nổi bật')],
                     ['all', t('All work', 'Tất cả')],
-                    ['web', 'Web'],
+                    ['graphics', t('3D graphics', 'Đồ họa 3D')],
                     ['algorithms', t('Algorithms', 'Thuật toán')],
-                    ['ai', 'AI / RAG'],
                   ].map(([id, label]) => (
                     <button
                       key={id}
@@ -563,8 +569,8 @@ function App() {
               <p className="work-footnote">
                 <BookOpen size={14} />
                 {t(
-                  'Project descriptions are grounded in public source code. Forks are labeled.',
-                  'Mô tả dự án dựa trên mã nguồn công khai. Các bản fork được ghi rõ.',
+                  'Each project includes links to its public source and supporting material.',
+                  'Mỗi dự án có liên kết đến mã nguồn công khai và tài liệu liên quan.',
                 )}
               </p>
             </section>
@@ -591,14 +597,14 @@ function App() {
                     </p>
                     <p>
                       {t(
-                        'My public work ranges from C++ algorithm experiments to web applications. Next, I want to connect that software foundation with embedded systems, IoT, Edge AI, and semiconductor design.',
-                        'Các dự án công khai của tôi trải dài từ thực nghiệm thuật toán C++ đến ứng dụng web. Tiếp theo, tôi muốn kết nối nền tảng phần mềm này với hệ thống nhúng, IoT, Edge AI và thiết kế vi mạch.',
+                        'My portfolio focuses on C++ algorithm experiments, interactive computer engineering simulations, and explainable machine learning research. I’m interested in embedded systems, IoT, Edge AI, and semiconductor design.',
+                        'Portfolio của tôi tập trung vào thực nghiệm thuật toán C++, mô phỏng kỹ thuật máy tính và nghiên cứu học máy có khả năng giải thích. Tôi quan tâm đến hệ thống nhúng, IoT, Edge AI và thiết kế vi mạch.',
                       )}
                     </p>
                   </div>
-                  <a href="#contact" className="subtle-link">
-                    {t('Let’s talk about what’s next', 'Cùng trao đổi về chặng đường tiếp theo')}
-                    <Mail size={16} />
+                  <a href="#research" className="subtle-link">
+                    {t('See research and credentials', 'Xem nghiên cứu và chứng nhận')}
+                    <Award size={16} />
                   </a>
                 </Reveal>
                 <Reveal className="education-card" holographic>
@@ -646,6 +652,50 @@ function App() {
                   </div>
                 </Reveal>
               </div>
+            </section>
+
+            <section id="research" className="container section research-section">
+              <Reveal>
+                <div className="section-heading">
+                  <div>
+                    <h2>
+                      {t('Research', 'Nghiên cứu')}
+                      <span className="heading-dot">.</span>
+                    </h2>
+                  </div>
+                </div>
+                <article className="research-card">
+                  <div className="research-badge">
+                    <Award size={25} aria-hidden="true" />
+                  </div>
+                  <div>
+                    <p className="eyebrow">
+                      {healthinfoPresentation.conference} ·{' '}
+                      {t('Certificate of presentation', 'Chứng nhận trình bày')}
+                    </p>
+                    <h3 lang="en">{healthinfoPresentation.title}</h3>
+                    <p className="research-meta">
+                      {t('October 2–3, 2026 · UIT, VNU-HCM', '2–3 tháng 10, 2026 · UIT, ĐHQG-HCM')}
+                    </p>
+                    <p>
+                      {t(
+                        'I am listed among the recipients of the presentation certificate at the 4th International Health Informatics Conference.',
+                        'Tôi có tên trong nhóm được cấp chứng nhận trình bày tại Hội nghị Quốc tế về Tin học Y tế lần thứ 4.',
+                      )}
+                    </p>
+                    <a
+                      className="button button-secondary"
+                      href={healthinfoPresentation.certificate}
+                      {...externalProps}
+                    >
+                      <BookOpen size={15} /> {t('View certificate (PDF)', 'Xem chứng nhận (PDF)')}
+                    </a>
+                    <p className="research-note">
+                      {t('Public excerpt of the certificate.', 'Trích đoạn chứng nhận công khai.')}
+                    </p>
+                  </div>
+                </article>
+              </Reveal>
             </section>
 
             <section id="toolkit" className="container section toolkit-section">
@@ -747,8 +797,8 @@ function App() {
                   <div className="github-stats">
                     <div>
                       <BookOpen size={17} />
-                      <strong>{repoState.repos.length}</strong>
-                      <span>{t('Public repos', 'Repo công khai')}</span>
+                      <strong>{portfolioRepos.length}</strong>
+                      <span>{t('Selected public repos', 'Repo công khai được chọn')}</span>
                     </div>
                     <div>
                       <Code2 size={17} />
@@ -800,14 +850,14 @@ function App() {
                     </div>
                     <p>
                       {t(
-                        'By code bytes in non-fork repositories.',
-                        'Theo số byte mã nguồn, không tính bản fork.',
+                        'By code bytes in the selected repositories.',
+                        'Theo số byte mã nguồn trong các repo được chọn.',
                       )}
                     </p>
                   </div>
                   <div className="recent-card">
                     <h3>{t('Recently pushed', 'Cập nhật mã nguồn gần đây')}</h3>
-                    {[...originalRepos]
+                    {[...portfolioRepos]
                       .sort((a, b) => b.pushed_at.localeCompare(a.pushed_at))
                       .slice(0, 3)
                       .map((repo) => (
@@ -842,30 +892,6 @@ function App() {
                   </span>
                 </div>
               </div>
-            </section>
-
-            <section className="container section activity-section">
-              <Reveal className="academic-row">
-                <div className="academic-icon">
-                  <BookOpen size={24} />
-                </div>
-                <div>
-                  <span className="eyebrow">{t('ACADEMIC EXPLORATION', 'KHÁM PHÁ HỌC THUẬT')}</span>
-                  <h3>
-                    {t('Learning by asking better questions.', 'Học từ những câu hỏi tốt hơn.')}
-                  </h3>
-                  <p>
-                    {t(
-                      'My IT003.R17 sorting benchmark connects algorithm theory with recorded experiments and a written report.',
-                      'Bài benchmark IT003.R17 kết nối lý thuyết thuật toán với thực nghiệm được ghi nhận và báo cáo học thuật.',
-                    )}
-                  </p>
-                </div>
-                <a className="button button-secondary" href="#/project/sorting-algorithm-benchmark">
-                  <BookOpen size={15} />
-                  {t('Read the study', 'Xem bài nghiên cứu')}
-                </a>
-              </Reveal>
             </section>
 
             <section id="contact" className="contact-section">

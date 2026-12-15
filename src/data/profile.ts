@@ -25,10 +25,9 @@ export interface Project {
   id: string
   title: string
   subtitle: Localized
-  category: 'web' | 'algorithms' | 'ai' | 'practice'
+  category: 'algorithms' | 'graphics'
   tags: string[]
   featured?: boolean
-  fork?: boolean
   kind: Localized
   status: Localized
   description: Localized
@@ -39,66 +38,10 @@ export interface Project {
   sources: { label: string; path: string }[]
   demo?: string
   resultImage?: { src: string; alt: Localized; source: string }
-  visual: 'room' | 'sorting' | 'flowers' | 'chat' | 'code'
+  visual: 'sorting' | 'code'
 }
 
 export const projects: Project[] = [
-  {
-    id: 'truc_nhat',
-    title: 'P708 Room Manager',
-    subtitle: {
-      en: 'Making shared living a little simpler.',
-      vi: 'Giúp cuộc sống chung trở nên gọn gàng hơn.',
-    },
-    category: 'web',
-    tags: ['JavaScript', 'Firebase', 'PWA'],
-    featured: true,
-    kind: { en: 'Owned repository', vi: 'Repository sở hữu' },
-    status: { en: 'Active development', vi: 'Đang phát triển' },
-    description: {
-      en: 'A shared-room management app for cleaning schedules, attendance, utility bills and real-time collaboration.',
-      vi: 'Ứng dụng quản lý phòng ở: lịch trực nhật, ngày ở, điện nước, thanh toán và đồng bộ theo thời gian thực.',
-    },
-    problem: {
-      en: 'Shared rooms need a consistent way to distribute chores and calculate shared expenses. P708 brings these workflows into one application.',
-      vi: 'Phòng ở chung cần phân công việc và tính chi phí nhất quán. P708 kết nối những quy trình này trong một ứng dụng.',
-    },
-    features: [
-      {
-        en: 'Cleaning assignments, submission review and transactional task swaps.',
-        vi: 'Phân công trực nhật, duyệt báo cáo và đổi lịch bằng giao dịch.',
-      },
-      {
-        en: 'Attendance-based utility billing and shared expense tracking.',
-        vi: 'Tính điện nước theo ngày ở và theo dõi chi tiêu chung.',
-      },
-      {
-        en: 'Role-based Firebase Authentication and Firestore synchronization.',
-        vi: 'Xác thực Firebase, phân quyền và đồng bộ Firestore.',
-      },
-      {
-        en: 'PWA manifest, service worker and offline state handling.',
-        vi: 'PWA, service worker và xử lý trạng thái mất mạng.',
-      },
-    ],
-    architecture: [
-      'PWA interface',
-      'Boot loader + features',
-      'State & sync engine',
-      'Firebase Auth / Firestore',
-    ],
-    limitation: {
-      en: 'Features are verified from source and architecture documentation. The public Vercel URL responds, but authenticated room workflows have not been tested for this portfolio. Individual and team responsibilities are not documented.',
-      vi: 'Tính năng được xác minh từ mã nguồn và tài liệu kiến trúc. URL Vercel có phản hồi nhưng các quy trình cần đăng nhập chưa được kiểm thử cho portfolio. Chưa có tài liệu phân định vai trò cá nhân và nhóm.',
-    },
-    sources: [
-      { label: 'README', path: 'README.md' },
-      { label: 'System architecture', path: 'docs/ARCHITECTURE.md' },
-      { label: 'Sync engine', path: 'src/core/p708-secure-sync-engine.js' },
-    ],
-    demo: 'https://truc-nhat.vercel.app',
-    visual: 'room',
-  },
   {
     id: 'sorting-algorithm-benchmark',
     title: 'Sorting, measured.',
@@ -165,179 +108,64 @@ export const projects: Project[] = [
     visual: 'sorting',
   },
   {
-    id: 'web-ck',
-    title: 'Flower Shop',
+    id: 'phatnbt.github.io',
+    title: 'The Engineering Universe',
     subtitle: {
-      en: 'From data models to a storefront.',
-      vi: 'Từ mô hình dữ liệu đến giao diện cửa hàng.',
+      en: 'Computer engineering concepts in an interactive 3D portfolio.',
+      vi: 'Minh họa kiến thức kỹ thuật máy tính qua portfolio 3D tương tác.',
     },
-    category: 'web',
-    tags: ['Python', 'Django', 'HTML'],
+    category: 'graphics',
+    tags: ['TypeScript', 'React', 'Three.js', 'WebGL', 'GitHub Actions'],
     featured: true,
-    kind: {
-      en: 'Owned repository · role unspecified',
-      vi: 'Repository sở hữu · chưa rõ vai trò nhóm',
-    },
-    status: { en: 'Source available', vi: 'Có mã nguồn' },
+    kind: { en: 'Personal engineering project', vi: 'Dự án kỹ thuật cá nhân' },
+    status: { en: 'Live', vi: 'Đang hoạt động' },
     description: {
-      en: 'A Django flower catalog with product views, registration, product management and cart-related models and templates.',
-      vi: 'Danh mục hoa bằng Django, có trang sản phẩm, đăng ký, quản lý sản phẩm cùng mô hình và giao diện giỏ hàng.',
+      en: 'An interactive CPU model and small simulations for exploring hardware, data structures and signals.',
+      vi: 'Mô hình CPU tương tác và các mô phỏng nhỏ về phần cứng, cấu trúc dữ liệu và tín hiệu.',
     },
     problem: {
-      en: 'An exploration of a database-backed storefront: representing products, rendering a catalog and handling user input with Django.',
-      vi: 'Thực hành cửa hàng có cơ sở dữ liệu: mô hình hóa sản phẩm, hiển thị danh mục và xử lý biểu mẫu bằng Django.',
+      en: 'Processor packaging and data operations are easier to explore when you can separate layers and step through each operation.',
+      vi: 'Cấu tạo bộ xử lý và thao tác dữ liệu dễ hiểu hơn khi có thể tách từng lớp và xem từng bước.',
     },
     features: [
       {
-        en: 'Product catalog and product-detail views backed by Django models.',
-        vi: 'Danh mục và trang chi tiết sản phẩm dựa trên Django models.',
+        en: 'Procedural CPU geometry with an interactive exploded view.',
+        vi: 'Mô hình CPU dựng bằng mã với chế độ tách lớp tương tác.',
       },
       {
-        en: 'User registration and custom user model.',
-        vi: 'Đăng ký người dùng và mô hình người dùng tùy chỉnh.',
+        en: 'Four browser demos for CPU layers, sorting, hashing and signals.',
+        vi: 'Bốn demo về lớp CPU, sắp xếp, bảng băm và tín hiệu.',
       },
-      { en: 'Product creation and deletion views.', vi: 'Các view thêm và xóa sản phẩm.' },
       {
-        en: 'Cart model and cart template present in the source.',
-        vi: 'Có mô hình giỏ hàng và template giỏ hàng trong mã nguồn.',
+        en: 'Adaptive rendering, reduced-motion support and a static fallback.',
+        vi: 'Điều chỉnh chất lượng render, hỗ trợ giảm chuyển động và hiển thị minh họa khi cần.',
       },
     ],
-    architecture: ['HTML templates', 'Django views + forms', 'Django ORM', 'SQLite database'],
+    architecture: [
+      'React · TypeScript',
+      'React Three Fiber',
+      'Three.js · WebGL',
+      'GitHub Pages · Vercel',
+    ],
     limitation: {
-      en: 'Source inspection only. Checkout, online payments and production security have not been verified. No working public deployment or precise personal contribution was found.',
-      vi: 'Chỉ kiểm tra mã nguồn. Chưa xác minh thanh toán, xử lý đơn hàng hoặc bảo mật production. Chưa tìm thấy bản triển khai công khai hay thông tin phân định đóng góp cá nhân.',
+      en: 'The CPU is a conceptual model of its main layers. The lab uses simplified models and sample data.',
+      vi: 'Mô hình CPU minh họa các lớp chính. Các demo dùng mô hình đơn giản hóa và dữ liệu mẫu.',
     },
     sources: [
-      { label: 'Views', path: 'myhome/views.py' },
-      { label: 'Data models', path: 'myhome/models.py' },
-      { label: 'Routes', path: 'myhome/urls.py' },
+      { label: 'Technical report', path: 'docs/ENGINEERING-UNIVERSE.md' },
+      { label: 'CPU scene', path: 'src/components/ChipScene.tsx' },
+      { label: 'Lab simulations', path: 'src/components/EngineeringLab.tsx' },
     ],
-    visual: 'flowers',
-  },
-  {
-    id: 'son-tien-bao-chatbot',
-    title: 'Sơn Tiến Bảo Chatbot',
-    subtitle: {
-      en: 'Exploring retrieval-augmented assistance.',
-      vi: 'Khám phá trợ lý sử dụng truy xuất tri thức.',
-    },
-    category: 'ai',
-    tags: ['TypeScript', 'Express', 'Supabase', 'Gemini'],
-    featured: true,
-    fork: true,
-    kind: { en: 'Fork · contribution not established', vi: 'Bản fork · chưa xác định đóng góp' },
-    status: { en: 'Public fork', vi: 'Bản fork công khai' },
-    description: {
-      en: 'A fork of a paint-advisory chatbot with a web widget, Zalo integration and hybrid retrieval over product knowledge.',
-      vi: 'Bản fork chatbot tư vấn sơn, có widget web, tích hợp Zalo và truy xuất kết hợp trên tri thức sản phẩm.',
-    },
-    problem: {
-      en: 'The upstream system connects paint-related questions with product documents through vector and keyword retrieval. This card describes the inspected fork, without attributing upstream work to me.',
-      vi: 'Hệ thống gốc kết nối câu hỏi tư vấn sơn với tài liệu sản phẩm bằng tìm kiếm vector và từ khóa. Nội dung mô tả bản fork đã kiểm tra, không quy công việc upstream thành đóng góp cá nhân.',
-    },
-    features: [
-      {
-        en: 'Hybrid retrieval using pgvector and keyword search.',
-        vi: 'Truy xuất kết hợp pgvector và tìm kiếm từ khóa.',
-      },
-      {
-        en: 'Gemini-backed responses and source links.',
-        vi: 'Câu trả lời sử dụng Gemini kèm liên kết nguồn.',
-      },
-      {
-        en: 'Web chat widget, Zalo routes and lead workflows in source.',
-        vi: 'Có widget chat web, route Zalo và quy trình lead trong mã nguồn.',
-      },
-      {
-        en: 'RAG evaluation cases and automated tests included.',
-        vi: 'Có bộ tình huống đánh giá RAG và kiểm thử tự động.',
-      },
-    ],
-    architecture: ['Web / Zalo', 'Express + TypeScript', 'Hybrid RAG service', 'Gemini + Supabase'],
-    limitation: {
-      en: 'GitHub identifies this repository as a fork. Ownership of the original design, individual changes, deployment and production results have not been established. No live demo is presented.',
-      vi: 'GitHub xác định đây là repository fork. Chưa xác minh tác giả thiết kế gốc, thay đổi cá nhân, bản triển khai và kết quả vận hành. Không hiển thị live demo.',
-    },
-    sources: [
-      { label: 'README', path: 'README.md' },
-      { label: 'Dependencies', path: 'package.json' },
-      { label: 'RAG service', path: 'src/services/rag.service.ts' },
-    ],
-    visual: 'chat',
-  },
-  ...[
-    [
-      'project_30-7',
-      'Sport Shop',
-      'HTML',
-      'CSS',
-      'A static sports storefront with product grids and responsive navigation.',
-      'Giao diện cửa hàng thể thao tĩnh với lưới sản phẩm và điều hướng responsive.',
-    ],
-    [
-      'on_tap_t7',
-      'Flower Catalog UI',
-      'HTML',
-      'CSS',
-      'A static flower-themed layout exercise.',
-      'Bài thực hành giao diện danh mục hoa tĩnh.',
-    ],
-    [
-      'hoc-grib',
-      'CSS Grid Studies',
-      'CSS',
-      'HTML',
-      'Two layout exercises exploring CSS Grid.',
-      'Hai bài thực hành bố cục CSS Grid.',
-    ],
-    [
-      'v-d-flex_box',
-      'Flexbox Studies',
-      'CSS',
-      'HTML',
-      'Small interface exercises exploring Flexbox.',
-      'Các bài thực hành giao diện sử dụng Flexbox.',
-    ],
-  ].map(([id, title, tech1, tech2, en, vi]): Project => ({
-    id,
-    title,
-    subtitle: { en: 'Learning through building.', vi: 'Học thông qua thực hành.' },
-    category: 'practice',
-    tags: [tech1, tech2],
-    kind: { en: 'Practice repository', vi: 'Repository thực hành' },
-    status: { en: 'Source available', vi: 'Có mã nguồn' },
-    description: { en, vi },
-    problem: { en, vi },
-    features: [
-      {
-        en: 'Static HTML and CSS source is available for inspection.',
-        vi: 'Có mã nguồn HTML và CSS tĩnh để tham khảo.',
-      },
-    ],
-    architecture: ['HTML document', 'CSS layout', 'Static assets'],
-    limitation: {
-      en: 'A source-level learning exercise. No live deployment, production use or team roles are claimed.',
-      vi: 'Bài thực hành được kiểm tra từ mã nguồn. Không khẳng định đã triển khai, sử dụng production hay vai trò nhóm.',
-    },
-    sources: [{ label: 'Repository files', path: '' }],
+    demo: 'https://phatnbt-portfolio.vercel.app/#lab',
     visual: 'code',
-  })),
+  },
 ]
 
-export const skillGroups = [
-  {
-    icon: 'code',
-    title: { en: 'Programming', vi: 'Lập trình' },
-    skills: ['C++', 'JavaScript', 'Python', 'TypeScript*'],
-  },
-  {
-    icon: 'web',
-    title: { en: 'Web development', vi: 'Phát triển web' },
-    skills: ['HTML & CSS', 'Django', 'Firebase', 'Express*'],
-  },
-  {
-    icon: 'terminal',
-    title: { en: 'Tools & workflow', vi: 'Công cụ & quy trình' },
-    skills: ['Git & GitHub', 'GitHub Actions', 'PWA', 'SQLite'],
-  },
-]
+export const portfolioRepoNames = new Set(projects.map((project) => project.id))
+
+export const healthinfoPresentation = {
+  conference: 'HEALTHINFO IV',
+  title:
+    'Survey-Aware Explainable Machine Learning for Cost-Related Unmet Medical Care Among U.S. Adults',
+  certificate: './certificates/healthinfo-iv-presentation.pdf',
+}

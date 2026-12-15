@@ -30,6 +30,7 @@ export function CommandPalette({
   const commands = [
     ...[
       ['work', t('Explore projects', 'Khám phá dự án')],
+      ['research', t('Research and certificates', 'Nghiên cứu và chứng nhận')],
       ['about', t('About Phát', 'Giới thiệu Phát')],
       ['toolkit', t('Engineering toolkit', 'Bộ công cụ kỹ thuật')],
       ['lab', t('Engineering Lab', 'Phòng thí nghiệm')],

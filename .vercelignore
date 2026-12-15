@@ -1,6 +1,7 @@
 .git
 .profile-repo
 .research
+private
 .qa
 node_modules
 dist

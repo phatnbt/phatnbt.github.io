@@ -33,12 +33,7 @@ export function ProjectCard({
       </div>
       <div className="project-card-body">
         <div className="project-category">
-          {project.fork ? (
-            <>
-              <GitFork size={13} />
-              {locale === 'en' ? 'FORK EXPLORATION' : 'TÌM HIỂU BẢN FORK'}
-            </>
-          ) : project.category === 'algorithms' ? (
+          {project.category === 'algorithms' ? (
             <>
               <Cpu size={13} />
               {locale === 'en' ? 'ALGORITHMS & PERFORMANCE' : 'THUẬT TOÁN & HIỆU NĂNG'}
@@ -46,10 +41,10 @@ export function ProjectCard({
           ) : (
             <>
               <Globe2 size={13} />
-              {locale === 'en' ? 'WEB APPLICATION' : 'ỨNG DỤNG WEB'}
+              {locale === 'en' ? 'INTERACTIVE GRAPHICS' : 'ĐỒ HỌA TƯƠNG TÁC'}
             </>
           )}
-          <span>{project.id === 'truc_nhat' ? '2026' : repo?.pushed_at?.slice(0, 4)}</span>
+          <span>{repo?.pushed_at?.slice(0, 4)}</span>
         </div>
         <h3>
           <a href={`#/project/${project.id}`}>{project.title}</a>
@@ -86,8 +81,8 @@ export function ProjectCard({
           )}
         </div>
         <div className="project-card-footer">
-          <span className={cn('project-status', project.id === 'truc_nhat' && 'is-active')}>
-            {project.id === 'truc_nhat' && <i />}
+          <span className={cn('project-status', project.demo && 'is-active')}>
+            {project.demo && <i />}
             {l(project.status)}
           </span>
           <a href={`#/project/${project.id}`} className="project-detail-link">

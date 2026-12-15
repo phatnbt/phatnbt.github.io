@@ -5,6 +5,7 @@ dist/
 .env.*
 !.env.example
 .research/
+/private/
 .qa/
 .profile-repo/
 .vercel/

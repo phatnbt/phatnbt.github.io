@@ -136,7 +136,7 @@ export function ProjectDetails({
               </div>
               <div>
                 <dt>{t('Origin', 'Nguồn gốc')}</dt>
-                <dd>{project.fork ? 'Fork' : t('Owned', 'Sở hữu')}</dd>
+                <dd>{t('Owned', 'Sở hữu')}</dd>
               </div>
             </dl>
           </div>

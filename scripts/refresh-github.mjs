@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import { portfolioRepoNames } from '../src/data/profile.ts'
 
 const root = new URL('../', import.meta.url)
 const target = new URL('src/data/github-snapshot.json', root)
@@ -58,7 +59,11 @@ async function main() {
       const batch = await api(
         `users/phatnbt/repos?type=owner&per_page=100&sort=updated&page=${page}`,
       )
-      all.push(...batch.filter((r) => !r.private && r.owner.login === 'phatnbt'))
+      all.push(
+        ...batch.filter(
+          (r) => !r.private && r.owner.login === 'phatnbt' && portfolioRepoNames.has(r.name),
+        ),
+      )
       if (batch.length < 100) break
     }
     const languagesByRepo = {}
@@ -91,9 +96,9 @@ async function main() {
       contributionsUpdatedAt,
       events: events
         ? events
-            .filter((e) => e.public)
+            .filter((e) => e.public && portfolioRepoNames.has(e.repo.name.split('/')[1]))
             .map((e) => ({ type: e.type, repo: e.repo.name, created_at: e.created_at, id: e.id }))
-        : (previous?.events ?? []),
+        : (previous?.events ?? []).filter((e) => portfolioRepoNames.has(e.repo.split('/')[1])),
     }
     await mkdir(new URL('src/data/', root), { recursive: true })
     await writeFile(target, `${JSON.stringify(snapshot, null, 2)}\n`)

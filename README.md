@@ -55,7 +55,7 @@ Sửa `profile` trong `src/data/profile.ts`. Nội dung có hai trường `en` v
 - `linkedin`: thêm URL hồ sơ đã xác minh để bật liên kết.
 - `cv`: đặt CV thật trong `public/`, ví dụ `public/cv.pdf`, rồi đặt giá trị `./cv.pdf`.
 - `interests`: các lĩnh vực định hướng, không phải khẳng định năng lực.
-- `projects`: chỉ bổ sung chức năng và vai trò có căn cứ. Giữ `fork: true` cho bản fork.
+- `projects`: danh mục dự án chọn lọc theo định hướng Kỹ thuật máy tính, có chức năng và vai trò được xác minh.
 
 Để thêm dự án, thêm một đối tượng `Project` vào `projects`: `id` đúng tên repo, tên hiển thị, mô tả EN/VI, `category`, `tags`, `features`, `architecture`, `limitation`, `sources`. Đặt `featured: true` nếu muốn xuất hiện mặc định. Mỗi dự án có URL dạng `/#/project/<repo-name>`, hoạt động trực tiếp trên GitHub Pages và có thể chia sẻ / tải lại.
 
@@ -67,7 +67,7 @@ Không đưa token vào biến môi trường bắt đầu bằng `VITE_`. Websi
 npm run refresh:github
 ```
 
-Script chỉ ghi các trường metadata công khai đã chọn; loại repository riêng tư và chỉ lấy repo thuộc `phatnbt`. Script lấy số byte ngôn ngữ từ REST API và mức đóng góp từ trang calendar công khai của GitHub. Nếu API lỗi, bản snapshot đã xác minh được giữ lại. Nếu GitHub đổi HTML calendar, lịch cũ được giữ và ngày cập nhật của nó không bị thay đổi.
+Script lấy metadata và số byte ngôn ngữ từ các repository công khai trong danh mục `projects` của `phatnbt`. Lịch hoạt động dùng dữ liệu công khai toàn tài khoản trên GitHub. Nếu API lỗi, bản snapshot đã xác minh được giữ lại. Nếu GitHub đổi HTML calendar, lịch cũ được giữ và ngày cập nhật của nó không bị thay đổi.
 
 Trình duyệt cập nhật danh sách repository, stars, forks, ngôn ngữ chính và ngày push qua REST API không xác thực. Kết quả được cache một giờ trong localStorage. Khi bị giới hạn, mất mạng hoặc storage không khả dụng, trang vẫn dùng snapshot đi kèm. Lịch đóng góp và tỷ lệ ngôn ngữ được cập nhật lúc build; số byte của bản fork không được tính vào thống kê kỹ năng. Lịch thể hiện mức hoạt động 0–4 từ GitHub, không tự suy ra số commit hoặc contribution.
 
@@ -108,7 +108,8 @@ Các đường dẫn dự án sử dụng hash nên không cần rewrite SPA. Ve
 
 ## Tính năng
 
-- Trang chi tiết cho 8 repository có nội dung, 4 dự án nổi bật; các repo riêng tư, trống / placeholder được loại khỏi danh sách dự án.
+- Trang chi tiết benchmark C++ và portfolio 3D. Thống kê repository trên website dùng cùng danh mục chọn lọc.
+- Mục Nghiên cứu gồm bài trình bày tại HEALTHINFO IV và trích đoạn công khai của chứng nhận. Tệp gốc được lưu cục bộ dưới `private/`.
 - Tìm kiếm không phân biệt dấu, lọc lĩnh vực và công nghệ, trạng thái không có kết quả.
 - Ctrl+K / Cmd+K, điều hướng bảng lệnh bằng phím mũi tên và Enter; Escape để đóng.
 - Phím `/` để tập trung ô tìm dự án.

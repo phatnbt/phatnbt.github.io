@@ -1,6 +1,6 @@
 {
   "username": "phatnbt",
-  "fetchedAt": "2026-12-11T04:27:46.320Z",
+  "fetchedAt": "2026-12-15T14:35:03.324Z",
   "profile": {
     "public_repos": 13,
     "followers": 0,
@@ -16,40 +16,10 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "updated_at": "2026-12-11T04:23:17Z",
-      "pushed_at": "2026-12-11T04:25:47Z",
+      "pushed_at": "2026-12-11T04:53:49Z",
       "homepage": "https://phatnbt.github.io",
       "archived": false,
-      "size": 0,
-      "default_branch": "main"
-    },
-    {
-      "name": "phatnbt",
-      "description": "Profile of Nguyễn Bảo Tiến Phát — Computer Engineering student at UIT, VNU-HCM",
-      "html_url": "https://github.com/phatnbt/phatnbt",
-      "language": null,
-      "fork": false,
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-11T04:22:22Z",
-      "pushed_at": "2026-12-11T04:23:19Z",
-      "homepage": null,
-      "archived": false,
-      "size": 0,
-      "default_branch": "main"
-    },
-    {
-      "name": "truc_nhat",
-      "description": "phan cong truc nhat phong",
-      "html_url": "https://github.com/phatnbt/truc_nhat",
-      "language": "JavaScript",
-      "fork": false,
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-10-28T17:28:59Z",
-      "pushed_at": "2026-12-09T05:28:19Z",
-      "homepage": "https://truc-nhat.vercel.app",
-      "archived": false,
-      "size": 1846,
+      "size": 195,
       "default_branch": "main"
     },
     {
@@ -66,219 +36,21 @@
       "archived": false,
       "size": 1041,
       "default_branch": "main"
-    },
-    {
-      "name": "son-tien-bao-chatbot",
-      "description": "chatBotAI",
-      "html_url": "https://github.com/phatnbt/son-tien-bao-chatbot",
-      "language": null,
-      "fork": true,
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-09-23T17:32:49Z",
-      "pushed_at": "2026-09-23T17:28:33Z",
-      "homepage": null,
-      "archived": false,
-      "size": 254,
-      "default_branch": "main"
-    },
-    {
-      "name": "20-5-23",
-      "description": null,
-      "html_url": "https://github.com/phatnbt/20-5-23",
-      "language": null,
-      "fork": false,
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2025-10-13T07:22:06Z",
-      "pushed_at": "2025-10-13T07:22:02Z",
-      "homepage": null,
-      "archived": false,
-      "size": 2,
-      "default_branch": "main"
-    },
-    {
-      "name": "web-ck",
-      "description": null,
-      "html_url": "https://github.com/phatnbt/web-ck",
-      "language": "HTML",
-      "fork": false,
-      "stargazers_count": 0,
-      "forks_count": 1,
-      "updated_at": "2024-08-27T11:07:47Z",
-      "pushed_at": "2024-08-27T11:07:43Z",
-      "homepage": null,
-      "archived": false,
-      "size": 3935,
-      "default_branch": "main"
-    },
-    {
-      "name": "on_tap_t7",
-      "description": null,
-      "html_url": "https://github.com/phatnbt/on_tap_t7",
-      "language": "HTML",
-      "fork": false,
-      "stargazers_count": 0,
-      "forks_count": 1,
-      "updated_at": "2023-07-29T11:18:12Z",
-      "pushed_at": "2023-07-29T12:54:16Z",
-      "homepage": null,
-      "archived": false,
-      "size": 821,
-      "default_branch": "main"
-    },
-    {
-      "name": "phat",
-      "description": null,
-      "html_url": "https://github.com/phatnbt/phat",
-      "language": null,
-      "fork": false,
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2023-01-27T12:53:13Z",
-      "pushed_at": "2022-07-16T11:23:37Z",
-      "homepage": null,
-      "archived": false,
-      "size": 0,
-      "default_branch": "main"
-    },
-    {
-      "name": "Sport_web_6_8_2022",
-      "description": null,
-      "html_url": "https://github.com/phatnbt/Sport_web_6_8_2022",
-      "language": null,
-      "fork": false,
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2022-08-06T12:56:40Z",
-      "pushed_at": "2022-08-06T12:56:40Z",
-      "homepage": null,
-      "archived": false,
-      "size": 0,
-      "default_branch": "main"
-    },
-    {
-      "name": "project_30-7",
-      "description": null,
-      "html_url": "https://github.com/phatnbt/project_30-7",
-      "language": "HTML",
-      "fork": false,
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2022-07-30T12:59:02Z",
-      "pushed_at": "2022-08-06T13:07:29Z",
-      "homepage": null,
-      "archived": false,
-      "size": 53539,
-      "default_branch": "main"
-    },
-    {
-      "name": "hoc-grib",
-      "description": null,
-      "html_url": "https://github.com/phatnbt/hoc-grib",
-      "language": "CSS",
-      "fork": false,
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2022-07-16T13:03:37Z",
-      "pushed_at": "2022-07-16T13:03:34Z",
-      "homepage": null,
-      "archived": false,
-      "size": 4283,
-      "default_branch": "main"
-    },
-    {
-      "name": "v-d-flex_box",
-      "description": null,
-      "html_url": "https://github.com/phatnbt/v-d-flex_box",
-      "language": "CSS",
-      "fork": false,
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2022-07-16T11:41:48Z",
-      "pushed_at": "2022-07-16T11:41:45Z",
-      "homepage": null,
-      "archived": false,
-      "size": 1418,
-      "default_branch": "main"
     }
   ],
   "languagesByRepo": {
     "phatnbt.github.io": {
-      "TypeScript": 96261,
-      "CSS": 60257,
+      "TypeScript": 140515,
+      "CSS": 82152,
       "JavaScript": 11920,
       "PowerShell": 2489,
       "HTML": 2360
     },
-    "phatnbt": {},
-    "truc_nhat": {
-      "JavaScript": 407575,
-      "HTML": 39750,
-      "CSS": 36463
-    },
     "sorting-algorithm-benchmark": {
       "C++": 4936
-    },
-    "son-tien-bao-chatbot": {
-      "TypeScript": 352840,
-      "JavaScript": 36950,
-      "HTML": 36793,
-      "PLpgSQL": 25548
-    },
-    "20-5-23": {},
-    "web-ck": {
-      "HTML": 41051,
-      "Python": 18192
-    },
-    "on_tap_t7": {
-      "HTML": 6108,
-      "CSS": 4901
-    },
-    "phat": {},
-    "Sport_web_6_8_2022": {},
-    "project_30-7": {
-      "HTML": 15564,
-      "CSS": 3392
-    },
-    "hoc-grib": {
-      "CSS": 2279,
-      "HTML": 1269
-    },
-    "v-d-flex_box": {
-      "CSS": 3043,
-      "HTML": 2535
     }
   },
   "contributions": [
-    {
-      "date": "2025-12-07",
-      "level": 0
-    },
-    {
-      "date": "2025-12-08",
-      "level": 0
-    },
-    {
-      "date": "2025-12-09",
-      "level": 0
-    },
-    {
-      "date": "2025-12-10",
-      "level": 0
-    },
-    {
-      "date": "2025-12-11",
-      "level": 0
-    },
-    {
-      "date": "2025-12-12",
-      "level": 0
-    },
-    {
-      "date": "2025-12-13",
-      "level": 0
-    },
     {
       "date": "2025-12-14",
       "level": 0
@@ -1730,63 +1502,55 @@
     {
       "date": "2026-12-11",
       "level": 1
+    },
+    {
+      "date": "2026-12-12",
+      "level": 0
+    },
+    {
+      "date": "2026-12-13",
+      "level": 0
+    },
+    {
+      "date": "2026-12-14",
+      "level": 0
+    },
+    {
+      "date": "2026-12-15",
+      "level": 0
     }
   ],
-  "contributionsUpdatedAt": "2026-12-11T04:27:46.319Z",
+  "contributionsUpdatedAt": "2026-12-15T14:35:03.324Z",
   "events": [
     {
-      "type": "CreateEvent",
-      "repo": "phatnbt/truc_nhat",
-      "created_at": "2026-12-09T05:25:29Z",
-      "id": "29639448742"
+      "type": "PushEvent",
+      "repo": "phatnbt/phatnbt.github.io",
+      "created_at": "2026-12-11T04:23:16Z",
+      "id": "29944636411"
     },
     {
       "type": "PushEvent",
-      "repo": "phatnbt/truc_nhat",
-      "created_at": "2026-12-08T08:02:36Z",
-      "id": "29605601394"
-    },
-    {
-      "type": "CreateEvent",
-      "repo": "phatnbt/truc_nhat",
-      "created_at": "2026-12-08T08:00:17Z",
-      "id": "29592642392"
+      "repo": "phatnbt/phatnbt.github.io",
+      "created_at": "2026-12-11T04:25:48Z",
+      "id": "29843242900"
     },
     {
       "type": "PushEvent",
-      "repo": "phatnbt/truc_nhat",
-      "created_at": "2026-12-02T09:11:43Z",
-      "id": "29052675195"
+      "repo": "phatnbt/phatnbt.github.io",
+      "created_at": "2026-12-11T04:24:18Z",
+      "id": "29842213201"
     },
     {
       "type": "PushEvent",
-      "repo": "phatnbt/truc_nhat",
-      "created_at": "2026-12-02T04:55:45Z",
-      "id": "28982325020"
-    },
-    {
-      "type": "CreateEvent",
-      "repo": "phatnbt/truc_nhat",
-      "created_at": "2026-12-02T04:49:20Z",
-      "id": "28981696989"
+      "repo": "phatnbt/phatnbt.github.io",
+      "created_at": "2026-12-11T04:28:16Z",
+      "id": "29803611323"
     },
     {
       "type": "PushEvent",
-      "repo": "phatnbt/truc_nhat",
-      "created_at": "2026-12-02T04:52:32Z",
-      "id": "28976066142"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "phatnbt/truc_nhat",
-      "created_at": "2026-11-29T13:25:04Z",
-      "id": "28682359382"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "phatnbt/truc_nhat",
-      "created_at": "2026-11-26T18:06:16Z",
-      "id": "28576962015"
+      "repo": "phatnbt/phatnbt.github.io",
+      "created_at": "2026-12-11T04:31:59Z",
+      "id": "29789967390"
     }
   ]
 }

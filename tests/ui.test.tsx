@@ -11,7 +11,11 @@ beforeEach(() => {
   document.documentElement.dataset.theme = 'dark'
   globalThis.fetch = async () =>
     Response.json(
-      snapshot.repos.map((repo) => ({ ...repo, private: false, owner: { login: 'phatnbt' } })),
+      [...snapshot.repos, { ...snapshot.repos[0], name: 'web-ck' }].map((repo) => ({
+        ...repo,
+        private: false,
+        owner: { login: 'phatnbt' },
+      })),
     )
 })
 afterEach(cleanup)
@@ -24,19 +28,26 @@ async function renderApp() {
   return view!
 }
 
-test('visitors can combine project filters, recover from no results, and search Vietnamese names without accents', async () => {
+test('visitors can filter or search selected projects and recover from no results', async () => {
   const user = userEvent.setup()
   await renderApp()
-  assert.equal(screen.getAllByRole('link', { name: /^View project/ }).length, 4)
+  assert.equal(screen.getAllByRole('link', { name: /^View project/ }).length, 2)
   await user.click(screen.getByRole('button', { name: 'Algorithms', exact: true }))
   assert.equal(screen.getAllByRole('link', { name: /^View project/ }).length, 1)
-  await user.selectOptions(screen.getByRole('combobox', { name: 'Filter by technology' }), 'Python')
+  await user.selectOptions(
+    screen.getByRole('combobox', { name: 'Filter by technology' }),
+    'TypeScript',
+  )
   assert.ok(screen.getByRole('heading', { name: 'No projects found' }))
   await user.click(screen.getByRole('button', { name: 'Reset filters' }))
-  assert.equal(screen.getAllByRole('link', { name: /^View project/ }).length, 8)
-  await user.type(screen.getByRole('searchbox'), 'son tien bao')
+  assert.equal(screen.getAllByRole('link', { name: /^View project/ }).length, 2)
+  await user.type(screen.getByRole('searchbox'), 'engineering universe')
   assert.equal(screen.getAllByRole('link', { name: /^View project/ }).length, 1)
-  assert.ok(screen.getByText('FORK EXPLORATION'))
+  assert.equal(screen.queryByRole('link', { name: /web-ck/i }), null)
+  assert.match(
+    screen.getByRole('link', { name: 'View certificate (PDF)' }).getAttribute('href') ?? '',
+    /healthinfo-iv-presentation\.pdf$/,
+  )
   assert.equal(screen.queryByRole('link', { name: /Download CV/ }), null)
 })
 

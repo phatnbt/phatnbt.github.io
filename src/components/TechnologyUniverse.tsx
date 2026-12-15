@@ -1,47 +1,35 @@
 import { useState } from 'react'
 import { Box, Code2, Cpu, Globe2, Radio, Sparkles, Terminal } from 'lucide-react'
-import { projects, skillGroups, type Locale } from '../data/profile'
+import { projects, type Locale } from '../data/profile'
 
 const groups = [
-  { label: { en: 'Programming', vi: 'Lập trình' }, icon: Code2, skills: skillGroups[0].skills },
+  { label: { en: 'Programming', vi: 'Lập trình' }, icon: Code2, skills: ['C++', 'TypeScript'] },
   {
     label: { en: 'Web development', vi: 'Phát triển web' },
     icon: Globe2,
-    skills: skillGroups[1].skills,
+    skills: ['React', 'Three.js', 'WebGL'],
   },
   {
     label: { en: 'Developer tools', vi: 'Công cụ lập trình' },
     icon: Terminal,
-    skills: skillGroups[2].skills,
+    skills: ['GitHub Actions'],
   },
   {
     label: { en: 'Artificial intelligence', vi: 'Trí tuệ nhân tạo' },
     icon: Sparkles,
-    skills: ['Gemini*', 'Supabase*'],
+    skills: [],
   },
   { label: { en: 'Embedded systems', vi: 'Hệ thống nhúng' }, icon: Cpu, skills: [] },
   { label: { en: 'Internet of Things', vi: 'Internet vạn vật' }, icon: Radio, skills: [] },
   { label: { en: 'Computer architecture', vi: 'Kiến trúc máy tính' }, icon: Box, skills: [] },
 ]
 
-const evidence: Record<string, string[]> = {
-  'HTML & CSS': ['project_30-7', 'hoc-grib', 'v-d-flex_box'],
-  'Git & GitHub': ['truc_nhat', 'sorting-algorithm-benchmark'],
-  'GitHub Actions': ['truc_nhat'],
-  SQLite: ['web-ck'],
-}
-
 export function TechnologyUniverse({ locale }: { locale: Locale }) {
   const t = (en: string, vi: string) => (locale === 'en' ? en : vi)
   const [selected, setSelected] = useState(0)
   const [technology, setTechnology] = useState(groups[0].skills[0])
   const group = groups[selected]
-  const matches = projects.filter(
-    (project) =>
-      (evidence[technology]?.includes(project.id) ??
-        project.tags.includes(technology.replace(/\*$/, ''))) &&
-      (technology.endsWith('*') ? project.fork : !project.fork),
-  )
+  const matches = projects.filter((project) => project.tags.includes(technology))
   const choose = (index: number) => {
     setSelected(index)
     setTechnology(groups[index].skills[0] ?? '')
@@ -94,15 +82,10 @@ export function TechnologyUniverse({ locale }: { locale: Locale }) {
               ))}
             </div>
             <p>
-              {technology.endsWith('*')
-                ? t(
-                    `${technology.slice(0, -1)} appears in the upstream fork. Personal contributions have not been established.`,
-                    `${technology.slice(0, -1)} xuất hiện trong bản fork. Chưa xác minh đóng góp cá nhân.`,
-                  )
-                : t(
-                    `Public project evidence for ${technology}.`,
-                    `Dự án công khai có sử dụng ${technology}.`,
-                  )}
+              {t(
+                `Public project evidence for ${technology}.`,
+                `Dự án công khai có sử dụng ${technology}.`,
+              )}
             </p>
             <ul>
               {matches.map((project) => (
@@ -112,6 +95,10 @@ export function TechnologyUniverse({ locale }: { locale: Locale }) {
               ))}
             </ul>
           </>
+        ) : selected === 3 ? (
+          <a href="#research">
+            {t('Explainable ML at HEALTHINFO IV', 'ML giải thích được tại HEALTHINFO IV')}
+          </a>
         ) : (
           <p>{t('Current area of interest and study.', 'Lĩnh vực đang quan tâm và tìm hiểu.')}</p>
         )}
