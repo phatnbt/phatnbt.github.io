@@ -16,35 +16,37 @@ async function renderApp() {
   await act(async () => {
     view = render(<App />)
   })
-  return view!
+  assert.ok(view)
+  return view
 }
 
-test('the home page shows the benchmark and research separately from external references', async () => {
+test('the new hero has a static fallback and the featured work has verified destinations', async () => {
   const view = await renderApp()
-  const work = within(screen.getByRole('region', { name: 'Projects & research' }))
+  assert.ok(screen.getByRole('heading', { level: 1, name: 'Nguyễn Bảo Tiến Phát' }))
+  assert.ok(screen.getByRole('img', { name: /robotic arm on a circuit board/ }))
+  assert.equal(view.container.querySelector('canvas'), null)
   assert.deepEqual(
-    work.getAllByRole('heading', { level: 3 }).map(({ textContent }) => textContent),
-    ['C++ Sorting Benchmark', 'Explainable AI in health informatics'],
-  )
-  assert.deepEqual(
-    work.getAllByRole('link', { name: 'Source code' }).map((link) => link.getAttribute('href')),
-    ['https://github.com/phatnbt/sorting-algorithm-benchmark'],
+    [...document.querySelectorAll('#work h3')].map(({ textContent }) => textContent),
+    ['VoxBridge', 'Explainable AI in health informatics', 'Sơn Tiến Bảo'],
   )
   assert.match(
-    screen.getByRole('link', { name: 'View certificate (PDF)' }).getAttribute('href') ?? '',
+    screen.getByRole('link', { name: 'Presentation certificate (PDF)' }).getAttribute('href') ?? '',
     /healthinfo-iv-presentation\.pdf$/,
   )
-  assert.equal(view.container.querySelector('canvas'), null)
-  const resources = within(screen.getByRole('region', { name: 'Open-source references' }))
-  assert.equal(resources.getAllByRole('link').length, 4)
-  assert.equal(
-    resources.getByRole('link', { name: /Tiny Tapeout/ }).getAttribute('href'),
-    'https://github.com/TinyTapeout/ttsky-verilog-template',
+  assert.equal(screen.queryByRole('heading', { name: /open-source references/i }), null)
+  assert.equal(screen.getAllByRole('link', { name: 'Download CV' }).length, 2)
+  assert.ok(
+    screen
+      .getAllByRole('link', { name: 'Download CV' })
+      .every(
+        (link) =>
+          link.getAttribute('href') === './nguyen-bao-tien-phat-cv.pdf' &&
+          link.hasAttribute('download'),
+      ),
   )
-  assert.equal(screen.queryByRole('link', { name: /Download CV/ }), null)
 })
 
-test('theme and language preferences survive a fresh application mount', async () => {
+test('language and theme preferences survive a fresh application mount', async () => {
   const user = userEvent.setup()
   const view = await renderApp()
   await user.click(screen.getByRole('button', { name: 'Switch to Vietnamese' }))
@@ -53,16 +55,15 @@ test('theme and language preferences survive a fresh application mount', async (
   assert.equal(document.documentElement.dataset.theme, 'light')
   view.unmount()
   await renderApp()
-  assert.ok(screen.getByRole('heading', { name: 'Dự án và nghiên cứu' }))
+  assert.ok(screen.getByRole('heading', { name: 'Nghiên cứu và dự án' }))
   assert.ok(screen.getByRole('button', { name: 'Chuyển giao diện tối' }))
 })
 
-test('the benchmark detail route retains the measurements and report', async () => {
+test('the existing benchmark report link stays accessible from its direct route', async () => {
   const user = userEvent.setup()
+  window.history.replaceState(null, '', '/#/project/sorting-algorithm-benchmark')
   await renderApp()
-  await user.click(screen.getByRole('link', { name: 'Results & report' }))
-  await screen.findByRole('heading', { level: 1, name: 'C++ Sorting Benchmark' })
-  assert.ok(screen.getByRole('heading', { name: 'Evidence & scope' }))
+  assert.ok(screen.getByRole('heading', { level: 1, name: 'C++ Sorting Benchmark' }))
   assert.ok(
     screen
       .getByRole('link', { name: 'Recorded measurements' })
@@ -71,17 +72,51 @@ test('the benchmark detail route retains the measurements and report', async () 
   )
   assert.ok(screen.getByRole('link', { name: 'PDF report' }).getAttribute('href')?.endsWith('.pdf'))
   await user.click(screen.getByRole('link', { name: 'Back to all work' }))
-  await screen.findByRole('heading', { name: 'Projects & research' })
+  await screen.findByRole('heading', { name: 'Research & projects' })
 })
 
-test('the existing lab link leads to the full adder and each input combination updates its output', async () => {
+test('VoxBridge and research controls explain the selected stage and research layer', async () => {
+  const user = userEvent.setup()
+  await renderApp()
+  const stages = within(screen.getByRole('group', { name: 'VoxBridge pipeline stages' }))
+  await user.click(stages.getByRole('button', { name: /translation/i }))
+  assert.equal(
+    stages.getByRole('button', { name: /translation/i }).getAttribute('aria-pressed'),
+    'true',
+  )
+  assert.ok(screen.getByText('Translate the transcript into the selected target language.'))
+  const focus = within(screen.getByRole('group', { name: 'Research interests' }))
+  await user.click(focus.getByRole('button', { name: 'Edge AI & TinyML' }))
+  assert.equal(
+    document.querySelector('.system-node[data-current=true]')?.textContent,
+    'Intelligence',
+  )
+})
+
+test('the SPI receiver samples the published byte on rising clock edges', async () => {
   const user = userEvent.setup()
   window.history.replaceState(null, '', '/#lab')
+  await renderApp()
+  const board = within(screen.getByRole('article', { name: 'Follow a byte across the PCB' }))
+  const step = board.getByRole('button', { name: 'Step clock' })
+  await user.click(step)
+  assert.match(board.getByRole('status').textContent ?? '', /0x01.*1\/8/)
+  await user.click(step)
+  assert.match(board.getByRole('status').textContent ?? '', /0x01.*1\/8/)
+  for (let edge = 0; edge < 14; edge++) await user.click(step)
+  assert.match(board.getByRole('status').textContent ?? '', /0xA5.*8\/8/)
+  assert.ok((step as HTMLButtonElement).disabled)
+  await user.click(board.getByRole('button', { name: 'Reset' }))
+  assert.match(board.getByRole('status').textContent ?? '', /0x00.*0\/8/)
+})
+
+test('each full adder input combination updates its output', async () => {
+  const user = userEvent.setup()
+  window.history.replaceState(null, '', '/#logic')
   await renderApp()
   const lab = within(screen.getByRole('region', { name: '1-bit full adder' }))
   const outputs = () => lab.getAllByRole('status').map(({ textContent }) => textContent?.trim())
   assert.deepEqual(outputs(), ['S 0', 'Cout 0'])
-  // This sequence visits every possible input state by changing one bit per step.
   for (const [input, sum, carry] of [
     ['Cin', 1, 0],
     ['B', 0, 1],
@@ -97,10 +132,10 @@ test('the existing lab link leads to the full adder and each input combination u
   assert.equal(lab.getAllByRole('row').length, 9)
 })
 
-test('unknown project routes and missing paths have working recovery states', async () => {
+test('unknown paths have working recovery states', async () => {
   window.history.replaceState(null, '', '/#/project/missing')
   const missingProject = await renderApp()
-  assert.ok(screen.getByRole('heading', { level: 1, name: '404.' }))
+  assert.ok(screen.getByRole('heading', { level: 1, name: '404' }))
   missingProject.unmount()
   window.history.replaceState(null, '', '/a/missing/path')
   await renderApp()

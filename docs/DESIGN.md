@@ -1,25 +1,17 @@
-# Sitemap và design system
+# PHAT Engineering Lab
 
-## Luồng nội dung
+Trang chủ mở bằng cánh tay robot trên PCB. Phần nội dung theo bố cục editorial, với các khu vực giới thiệu, định hướng nghiên cứu, công trình, mô phỏng, kỹ năng, học vấn và liên hệ.
 
-Trang chủ → giới thiệu → lĩnh vực đang khám phá → dự án → bản thân và học tập → kỹ năng → GitHub → hoạt động học thuật đã xác minh → liên hệ.
+Nền tối dùng `#05070D`, surface `#0D111B`, cyan `#00E5FF` và tím `#8B5CF6`. Space Grotesk dùng cho tiêu đề, Inter cho nội dung, JetBrains Mono cho sơ đồ và nhãn kỹ thuật. Font được phục vụ cùng website.
 
-`/#/project/<repo>` → bối cảnh → chức năng có trong mã nguồn → kiến trúc → căn cứ / giới hạn → nguồn tham khảo → dự án tiếp theo.
+## Cảnh 3D và mô phỏng
 
-Đường dẫn không hợp lệ → trang 404 → về trang chủ.
+Cánh tay, linh kiện và đường mạch dựng từ hình học Three.js. Cảnh phản ứng với chuột, đổi góc camera theo cuộn, chạy các xung tín hiệu và hỗ trợ tách lớp. SVG hiển thị trước WebGL. Phiên bản di động, chế độ tiết kiệm dữ liệu và chế độ giảm chuyển động cần bật 3D chủ động. Cảnh dừng render khi rời khung nhìn hoặc tab bị ẩn.
 
-## Hướng thiết kế
+VoxBridge minh họa kiến trúc và trạng thái bàn giao bằng dạng sóng tổng hợp, không phát hành tài liệu nội bộ. Mô phỏng SPI sử dụng mode 0 và đọc MOSI ở cạnh lên, từ bit có trọng số cao. Mạch cộng toàn phần dùng bảng chân trị 8 tổ hợp.
 
-Một cuốn sổ kỹ thuật cá nhân: nền charcoal, typography rõ, điểm nhấn xanh periwinkle, đường kẻ nhẹ và bản vẽ vi mạch đẳng cự do mã SVG tạo ra. Chủ đề hardware là định hướng học tập được cung cấp, không được dùng để ngụ ý đã có kinh nghiệm thiết kế chip.
+## Nghiên cứu thiết kế và giấy phép
 
-Dark: nền `#0b0d11`, surface `#11141a`, chữ `#eeeff4`, chữ phụ `#969ca9`, accent `#b0bfff`.
+Đã đối chiếu cấu trúc trang, component và hình thức tương tác từ Jonathan Jesni, Bruno Simon, Bhavesh6, Adrian Hajdin, Kaden, Aryan Chandra và Naresh Khatri. Thiết kế chọn chuyển động camera ngắn, mô hình phần cứng và mục dự án theo hướng case study. Cảnh robot, hình minh họa, SVG mô phỏng và bố cục được dựng riêng cho portfolio này.
 
-Light: nền `#f7f8fc`, surface `#ffffff`, chữ `#181e2c`, chữ phụ `#5f687b`, accent `#4a5eaf`.
-
-Space Grotesk cho tiêu đề; Inter cho nội dung; monospace cho metadata và minh họa mã. Font được đóng gói cục bộ, bao gồm tiếng Việt.
-
-Các thẻ dự án dùng tỷ lệ bento 1.18 : 1 trên desktop; chuyển về một cột trên mobile. Visual của P708 và chatbot là minh họa kiến trúc có ghi nhãn, không giả là screenshot. Visual benchmark dùng số liệu thật. Thẻ Django dùng đoạn mô hình sản phẩm thật trong source.
-
-Các thành phần có thể dùng lại: Reveal, ProjectVisual, ProjectCard, ProjectDetails, CommandPalette, Github. Nội dung và dự án được tách vào `profile.ts`; trạng thái API tách vào `lib/github.ts`.
-
-Hiệu ứng cuộn chỉ chạy một lần, hover nhẹ, không có animation nền lặp vô hạn. MotionConfig và media query tôn trọng `prefers-reduced-motion`. Theme, ngôn ngữ, bộ lọc đều sử dụng control HTML thật; dialog dùng `<dialog>` để có focus trap và Escape.
+Three.js dùng giấy phép MIT. React Three Fiber và Drei cũng dùng MIT. Motion Primitives và Magic UI dùng MIT. GSAP có giấy phép riêng. Các repo cá nhân chưa ghi rõ giấy phép được xem để nghiên cứu bố cục, không đưa mã hoặc tài sản vào sản phẩm. [Three.js](https://github.com/mrdoob/three.js/blob/dev/LICENSE) · [GSAP](https://gsap.com/standard-license/)

@@ -1,4 +1,4 @@
-# Nguyễn Bảo Tiến Phát — Portfolio
+# PHAT Engineering Lab
 
 [![Deploy portfolio to GitHub Pages](https://github.com/phatnbt/phatnbt.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/phatnbt/phatnbt.github.io/actions/workflows/deploy.yml)
 
@@ -6,9 +6,9 @@
 
 ![Portfolio cover: Nguyễn Bảo Tiến Phát — Computer Engineering](public/og.png)
 
-Portfolio tĩnh dùng React, TypeScript và Vite, có giao diện sáng/tối và English/Tiếng Việt. Trang chủ giới thiệu benchmark sắp xếp C++ và bài trình bày về AI tại HEALTHINFO IV.
+Portfolio của Nguyễn Bảo Tiến Phát dùng React, TypeScript, Vite và Three.js. Trang chủ giới thiệu kiến trúc VoxBridge, bài trình bày nhóm tại HEALTHINFO IV và dự án Sơn Tiến Bảo.
 
-Thử [mạch cộng toàn phần 1 bit](https://phatnbt-portfolio.vercel.app/#logic) hoặc xem các [repo mã nguồn mở tham khảo](https://phatnbt-portfolio.vercel.app/#references) về vi mạch, robotics và Edge AI.
+Mở [Engineering Lab](https://phatnbt-portfolio.vercel.app/#lab) để thử truyền một byte qua SPI hoặc kiểm tra bảng chân trị của mạch cộng toàn phần 1 bit.
 
 ## Chạy tại máy
 
@@ -32,12 +32,13 @@ npm run preview
 ```text
 src/
   App.tsx                    Trang chủ, tùy chọn, điều hướng
-  components/                Chi tiết benchmark và mô phỏng mạch cộng 1 bit
+  components/                Robot 3D, nội dung nghiên cứu và mô phỏng kỹ thuật
   data/profile.ts            Thông tin cá nhân, dự án, nội dung EN/VI
   data/github-snapshot.json  Dữ liệu GitHub công khai dự phòng
   lib/github.ts              API công khai, phân trang, cache, thống kê
   lib/ui.ts                  Chuẩn hóa tìm kiếm, tùy chọn, liên kết dùng chung
-  minimal.css                Bố cục trang chủ và điều hướng
+  data/engineering.ts        Nội dung bản đồ nghiên cứu, kỹ năng và pipeline
+  lab.css                    Design system và bố cục chính
 scripts/
   refresh-github.mjs          Cập nhật metadata, ngôn ngữ, lịch đóng góp
   postbuild.mjs               Tạo trang 404 cho GitHub Pages
@@ -51,7 +52,7 @@ docs/
 
 Sửa `profile` trong `src/data/profile.ts`. Nội dung có hai trường `en` và `vi`.
 
-Cập nhật danh mục trang chủ trong `projects`. Mỗi dự án có URL dạng `/#/project/<repo-name>`, hoạt động trực tiếp trên GitHub Pages và Vercel.
+Điều chỉnh nội dung dự án chọn lọc trong `FeaturedWork` ở `src/components/EngineeringSections.tsx`. Benchmark C++ có đường dẫn chi tiết riêng tại `/#/project/sorting-algorithm-benchmark`.
 
 Không đưa token vào biến môi trường bắt đầu bằng `VITE_`. Website không cần API key hay backend.
 
@@ -100,11 +101,11 @@ Các đường dẫn dự án sử dụng hash nên không cần rewrite SPA. Ve
 
 ## Tính năng
 
-- Trang chi tiết benchmark C++ có biểu đồ, dữ liệu và báo cáo.
-- Mô phỏng mạch cộng 1 bit, bảng chân trị và liên kết đến các repo học thiết kế số, robotics và Edge AI.
+- Cánh tay robot và PCB 3D dựng bằng mã, hỗ trợ chế độ tách lớp. Trình duyệt tải cảnh khi cần và có hình minh họa dự phòng.
+- Pipeline VoxBridge, mô phỏng SPI, mạch cộng 1 bit và bảng chân trị.
 - Mục Nghiên cứu gồm bài trình bày tại HEALTHINFO IV và trích đoạn công khai của chứng nhận. Tệp gốc được lưu cục bộ dưới `private/`.
 - English / Tiếng Việt, giao diện sáng / tối và bố cục phù hợp màn hình nhỏ.
 - Điều hướng bằng bàn phím và hỗ trợ chế độ giảm chuyển động.
 - Font tự host, minh họa SVG/CSS, SEO, Open Graph và trang 404.
 
-Các thông tin chưa được cung cấp: email công khai, LinkedIn, CV, mốc nhập học / tốt nghiệp, kinh nghiệm làm việc, giải thưởng và chứng nhận. Website không tự tạo những thông tin này. Chi tiết: `docs/VERIFICATION.md`.
+Trang Liên hệ có GitHub và CV PDF. Điền email công khai hoặc LinkedIn đã xác nhận trong `profile` để hiển thị thêm. Xem [ghi chú thiết kế](docs/DESIGN.md) và [căn cứ nội dung](docs/VERIFICATION.md).
