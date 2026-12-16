@@ -38,6 +38,14 @@ test('the portfolio shows selected work, evidence and the CV without a 3D scene 
   const cv = screen.getByRole('link', { name: 'Download CV' })
   assert.equal(cv.getAttribute('href'), './nguyen-bao-tien-phat-cv.pdf')
   assert.ok(cv.hasAttribute('download'))
+  assert.equal(
+    screen.getByRole('link', { name: 'nguyenbaotienphat2@gmail.com' }).getAttribute('href'),
+    'mailto:nguyenbaotienphat2@gmail.com',
+  )
+  assert.equal(
+    screen.getByRole('link', { name: 'Facebook' }).getAttribute('href'),
+    'https://www.facebook.com/tienphat.nguyenbao.52',
+  )
 })
 
 test('the language preference survives a fresh application mount', async () => {

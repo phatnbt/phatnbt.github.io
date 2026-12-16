@@ -185,13 +185,76 @@ main:focus {
   color: var(--dim);
   font-size: clamp(0.98rem, 1.55vw, 1.12rem);
 }
-.rover-art {
-  display: block;
+.rover-stage {
+  position: relative;
+  isolation: isolate;
   justify-self: center;
   width: 100%;
+  max-width: 440px;
+}
+.rover-stage::before,
+.rover-stage::after {
+  position: absolute;
+  z-index: -1;
+  content: '';
+  pointer-events: none;
+}
+.rover-stage::before {
+  inset: -7% -7% -2%;
+  background: radial-gradient(ellipse at 52% 52%, #ff9a8126, #b3586920 36%, transparent 69%);
+  opacity: 0.85;
+}
+.rover-stage::after {
+  inset: auto 17% 7% 14%;
+  height: 11%;
+  background: radial-gradient(ellipse, #07080dc2 12%, transparent 72%);
+}
+.rover-art {
+  display: block;
+  width: 100%;
   height: auto;
-  max-width: 410px;
   user-select: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro-copy {
+    animation: intro-arrive 520ms ease-out both;
+  }
+  .rover-art {
+    animation: rover-idle 6.4s ease-in-out infinite;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .rover-stage::before {
+      transition: opacity 400ms ease;
+    }
+    .rover-figure {
+      transition: transform 400ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    .rover-stage:hover::before {
+      opacity: 1;
+    }
+    .rover-stage:hover .rover-figure {
+      transform: translateY(-5px) rotate(-2deg) scale(1.025);
+    }
+  }
+}
+@keyframes intro-arrive {
+  from {
+    opacity: 0.82;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes rover-idle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
 }
 .button-row {
   display: flex;
@@ -362,6 +425,12 @@ main:focus {
 .contact-block .button-row {
   margin-top: 15px;
 }
+.contact-actions .email-link {
+  max-width: 100%;
+}
+.contact-actions .email-link span {
+  overflow-wrap: anywhere;
+}
 .site-footer {
   min-height: 68px;
   display: flex;
@@ -430,8 +499,8 @@ main:focus {
     font-size: clamp(2.35rem, 9.85vw, 3.5rem);
     margin-block: 10px 13px;
   }
-  .rover-art {
-    width: min(76%, 240px);
+  .rover-stage {
+    width: min(86%, 285px);
   }
   .button-row {
     margin-top: 18px;

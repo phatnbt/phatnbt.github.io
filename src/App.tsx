@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { ArrowRight, ArrowUpRight, Download, FileText } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Download, FileText, Mail } from 'lucide-react'
 import { Github } from './components/Github'
 import { healthinfoPresentation, profile, type Locale } from './data/profile'
 import { externalProps, readPreference, repositoryUrl, savePreference } from './lib/ui'
@@ -123,7 +123,7 @@ function App() {
                     {t('Hi, I’m', 'Xin chào, mình là')} <strong>{profile.name}</strong>
                   </p>
                   <h1 id="intro-title">
-                  {t('Computer engineering', 'Kỹ thuật máy tính')}{' '}
+                    {t('Computer engineering', 'Kỹ thuật máy tính')}{' '}
                     <span>{t('from circuits to AI.', 'từ mạch số đến AI.')}</span>
                   </h1>
                   <p className="intro-description">
@@ -141,14 +141,20 @@ function App() {
                     </a>
                   </div>
                 </div>
-                <img
-                  className="rover-art"
-                  src="./images/rover.svg"
-                  alt=""
-                  width={430}
-                  height={390}
-                  fetchPriority="high"
-                />
+                <div className="rover-stage" aria-hidden="true">
+                  <div className="rover-figure">
+                    <img
+                      className="rover-art"
+                      src="./images/rover-v2.webp"
+                      srcSet="./images/rover-v2-small.webp 400w, ./images/rover-v2.webp 760w"
+                      sizes="(max-width: 565px) 285px, (max-width: 1100px) 36vw, 410px"
+                      alt=""
+                      width={760}
+                      height={743}
+                      fetchPriority="high"
+                    />
+                  </div>
+                </div>
               </section>
             </div>
 
@@ -233,7 +239,14 @@ function App() {
                   'Mình quan tâm đến cơ hội nghiên cứu và các dự án kỹ thuật thực tế.',
                 )}
               </p>
-              <div className="button-row">
+              <div className="button-row contact-actions">
+                <a className="pill primary email-link" href={`mailto:${profile.email}`}>
+                  <Mail size={17} aria-hidden="true" />
+                  <span>{profile.email}</span>
+                </a>
+                <a className="pill" href={profile.facebook} {...externalProps}>
+                  Facebook <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
                 <a className="pill" href={profile.github} {...externalProps}>
                   <Github size={17} /> GitHub <ArrowUpRight size={15} aria-hidden="true" />
                 </a>

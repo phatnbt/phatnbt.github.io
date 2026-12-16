@@ -11,7 +11,8 @@ export const profile = {
   universityShort: 'UIT · VNU-HCM',
   major: { en: 'Computer Engineering', vi: 'Kỹ thuật máy tính' },
   // Add verified values to enable these actions in the UI.
-  email: '',
+  email: 'nguyenbaotienphat2@gmail.com',
+  facebook: 'https://www.facebook.com/tienphat.nguyenbao.52',
   linkedin: '',
   cv: './nguyen-bao-tien-phat-cv.pdf',
   interests: ['Embedded Systems', 'Internet of Things', 'Edge AI', 'Semiconductor Design'],
