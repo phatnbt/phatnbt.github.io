@@ -176,8 +176,8 @@ function App() {
                   <h3>HEALTHINFO IV</h3>
                   <p>
                     {t(
-                      'Group research on cost-related barriers to medical care using explainable machine learning. My contributions included robustness checks and SHAP explanations.',
-                      'Nghiên cứu nhóm về rào cản chi phí trong chăm sóc y tế bằng học máy giải thích được. Mình tham gia kiểm tra độ vững và giải thích kết quả bằng SHAP.',
+                      'Group research on cost-related barriers to medical care using explainable machine learning.',
+                      'Nghiên cứu nhóm về rào cản chi phí khi tiếp cận chăm sóc y tế bằng học máy giải thích được.',
                     )}
                   </p>
                   <p className="work-tools">Python · SHAP</p>
